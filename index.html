@@ -130,7 +130,11 @@ details summary{cursor:pointer}
 .meter .approved,.key.approved{background:var(--forest)}.meter .drawn,.key.drawn{background:var(--ochre)}.meter .redo,.key.redo{background:var(--rust)}
 .key{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--line);margin:0 4px 0 10px;vertical-align:middle}
 
-.lesson{margin-bottom:10px}.lesson .code{min-width:22px;font-family:Inter,sans-serif;font-size:1rem;font-weight:600;margin-top:2px}main a{color:var(--rust)}.lesson summary{display:flex;gap:12px;align-items:flex-start;list-style:none}.lesson summary::-webkit-details-marker{display:none}
+.course>summary,.lesson>summary{display:flex;gap:12px;align-items:flex-start;list-style:none;cursor:pointer}.course>summary::-webkit-details-marker,.lesson>summary::-webkit-details-marker{display:none}
+.course h3{margin:0 0 2px}.chev{font-size:1.4rem;line-height:1;color:var(--ochre);transition:transform .15s;width:14px}.course[open]>summary .chev{transform:rotate(90deg)}
+.lessons{margin-top:12px;border-top:1px solid var(--line)}.lesson{padding:12px 0;border-bottom:1px solid var(--line)}.lesson:last-child{border-bottom:0}
+.lesson[open]>summary .chev{transform:rotate(90deg)}.lesson .chev{font-size:1.2rem}
+.lesson{margin-bottom:0}.lesson .code{min-width:22px;font-family:Inter,sans-serif;font-size:1rem;font-weight:600;margin-top:2px}main a{color:var(--rust)}.lesson summary{display:flex;gap:12px;align-items:flex-start;list-style:none}.lesson summary::-webkit-details-marker{display:none}
 .lesson-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:12px}.lesson-body h4{margin:0 0 4px}
 .rlist{margin:0;padding-left:18px}.rlist li{margin:6px 0;line-height:1.45}
 .for-agorae{background:var(--paper2);border-left:3px solid var(--ochre);border-radius:6px;padding:10px 12px}
@@ -341,13 +345,13 @@ function resources() {
   D.resources.forEach((r) => { let c = courses.find((x) => x.name === r.course); if (!c) courses.push(c = { name: r.course, teacher: r.teacher, kind: r.kind, items: [] }); c.items.push(r); });
   courses.forEach((c) => c.items.sort((a, b) => (a.lesson ?? 999) - (b.lesson ?? 999)));
   const list = (l) => l.length ? `<ul class="rlist">${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
-  const lesson = (r, open) => `<details class="card lesson" ${open ? "open" : ""}><summary><span class="code">${r.lesson != null ? esc(r.lesson) : "·"}</span><span><b>${esc(r.title)}</b>${r.status && r.status !== "done" ? " " + pill(r.status, "open") : ""}<br><span class="muted small">${esc(r.summary)}</span></span></summary>
+  const lesson = (r) => `<details class="lesson"><summary><span class="chev">›</span><span><b>${r.lesson != null ? `Lesson ${esc(r.lesson)}: ` : ""}${esc(r.title)}</b>${r.status && r.status !== "done" ? " " + pill(r.status, "open") : ""}<br><span class="muted small">${esc(r.summary)}</span></span></summary>
       <div class="lesson-body"><div><h4>Key lessons</h4>${list(r.lessons)}</div>${r.agorae.length ? `<div class="for-agorae"><h4>For Agorae</h4>${list(r.agorae)}</div>` : ""}</div>
       <p class="small">${r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">Watch or read</a> · ` : ""}<a href="${esc(r.url || RESOURCES_DB)}" target="_blank" rel="noopener">Full notes in Notion</a></p></details>`;
   $("#view").innerHTML = `<h2>Resources</h2>
     <p class="muted">Writing courses and craft references, with the takeaways and how each one applies to Agorae. Lives in the <a href="${RESOURCES_DB}" target="_blank" rel="noopener">Resources database in Notion</a>.</p>
-    ${courses.length ? courses.map((c) => `<div class="section"><h3>${esc(c.name)}</h3><p class="muted small">${[c.teacher, c.kind, `${c.items.length} ${c.items.length === 1 ? "lesson" : "lessons"} so far`].filter(Boolean).map(esc).join(" · ")}</p>
-      ${c.items.map((r, i) => lesson(r, i === c.items.length - 1)).join("")}</div>`).join("") : `<p class="muted">Nothing here yet.</p>`}`;
+    ${courses.length ? courses.map((c) => `<details class="card course section"><summary><span class="chev">›</span><span><h3>${esc(c.name)}</h3><span class="muted small">${[c.teacher, c.kind, `${c.items.length} ${c.items.length === 1 ? "lesson" : "lessons"}`].filter(Boolean).map(esc).join(" · ")}</span></span></summary>
+      <div class="lessons">${c.items.map(lesson).join("")}</div></details>`).join("") : `<p class="muted">Nothing here yet.</p>`}`;
 }
 
 function bind() {
