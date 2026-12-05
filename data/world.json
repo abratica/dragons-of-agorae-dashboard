@@ -4,7 +4,7 @@
   "name": "Charlie",
   "summary": "Season 1 lead. The careful twin who gets out.",
   "details": "Reads, notices things, counts his steps. Curly round hair, book and satchel. Packs only the night before. Second in his mother's order, until the woods reverse it.",
-  "image": "",
+  "image": "assets/char-charlie.jpg",
   "status": "locked",
   "sort": 1,
   "id": "w01"
@@ -14,7 +14,7 @@
   "name": "Luke",
   "summary": "Charlie's twin, older by four minutes. Stays behind.",
   "details": "Climbed the steeple at nine, swam the river in flood. Spiky hair, big rucksack. Bag packed a week early. Hollis talks to him alone the night before.",
-  "image": "",
+  "image": "assets/char-luke.jpg",
   "status": "locked",
   "sort": 2,
   "id": "w02"
@@ -24,7 +24,7 @@
   "name": "Hollis",
   "summary": "Mayor of Rockville. Warm, trusted, possibly lying.",
   "details": "Mayor as long as anyone remembers. Knows every kid's name, first in the flood water. Curly grey hair and beard, the only townsperson with a face.",
-  "image": "",
+  "image": "assets/char-hollis.jpg",
   "status": "open",
   "sort": 3,
   "id": "w03"
@@ -234,5 +234,15 @@
   "details": "Name, ruling family and its history with its dragon: to decide.\nHow it handles the harvest: to decide. The sketch has four stances to hand out: takes the most and says the fire is fine; knows but won't stop unless the others do; can't survive without it; barely takes and pays for the others.",
   "status": "open",
   "sort": 34
+ },
+ {
+  "id": "w23",
+  "kind": "character",
+  "name": "Charlie and Luke",
+  "summary": "Walking into the woods together. Luke with the rucksack, Charlie with the satchel.",
+  "details": "From the episode 1 storyboard. Same face and build; hair and bags are the only difference.",
+  "image": "assets/char-twins.jpg",
+  "status": "locked",
+  "sort": 2.5
  }
 ]

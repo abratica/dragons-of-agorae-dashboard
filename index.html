@@ -112,6 +112,8 @@ details summary{cursor:pointer}
 .script{white-space:pre-wrap;font-family:Georgia,serif;font-size:1.02rem;line-height:1.6;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;max-height:55vh;overflow:auto}
 #modal-form h3{margin-top:0}
 @media(max-width:700px){nav{flex-basis:100%;flex-wrap:nowrap;overflow-x:auto}nav button{flex:none}}
+.portrait,.nopic{aspect-ratio:1/1;object-fit:cover;margin-bottom:10px}.nopic{display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:8px;color:var(--muted);font-size:.9rem}
+.gpic{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 </style>
 </head>
 <body>
@@ -159,8 +161,9 @@ const pill = (s, cls = "") => `<span class="pill ${cls}">${esc(s)}</span>`;
 const status = (s) => s === "locked" ? "" : s === "open" ? pill("open", "open") : s === "idea" ? pill("idea", "idea") : s ? pill(s, "dropped") : "";
 const stagebar = (stage) => `<div class="stagebar">${STAGES.map((s, i) => `<i class="${i <= STAGES.indexOf(stage) ? "on" : ""}"></i>`).join("")}</div>`;
 const entry = (w) => `<div class="card click" data-world="${esc(w.id)}">${w.image ? `<img class="img" src="${esc(w.image)}" alt="" style="margin-bottom:8px">` : ""}${status(w.status)}<h4>${esc(w.name)}</h4><p class="muted small">${esc(w.summary || "")}</p></div>`;
+const pic = (w) => `<div class="card click char" data-world="${esc(w.id)}">${w.image ? `<img class="img portrait" src="${esc(w.image)}" alt="${esc(w.name)}">` : `<div class="nopic">No picture yet</div>`}${status(w.status)}<h4>${esc(w.name)}</h4><p class="muted small">${esc(w.summary || "")}</p></div>`;
 const canon = (area) => {
-  const l = D.decisions.filter((d) => d.area === area && d.status === "locked");
+  const l = D.decisions.filter((d) => [].concat(area).includes(d.area) && d.status === "locked");
   return l.length ? `<div class="section"><h3>Locked</h3><div class="grid g2">${l.map((d) => `<div class="card"><h4>${esc(d.title)}</h4><p class="muted small">${esc(d.detail)}</p></div>`).join("")}</div></div>` : "";
 };
 
@@ -196,9 +199,9 @@ function home() {
 function characters() {
   const k = (kind) => D.world.filter((w) => w.kind === kind);
   $("#view").innerHTML = `<h2>Characters</h2>
-    <div class="section"><h3>People</h3><div class="grid g3">${k("character").map(entry).join("")}</div></div>
-    <div class="section"><h3>Dragons</h3><div class="grid g3">${k("dragon").map(entry).join("")}</div></div>
-    ${canon("characters")}${canon("dragons")}`;
+    <div class="section"><h3>People</h3><div class="grid gpic">${k("character").map(pic).join("")}</div></div>
+    <div class="section"><h3>Dragons</h3><div class="grid gpic">${k("dragon").map(pic).join("")}</div></div>
+    ${canon(["characters", "dragons"])}`;
 }
 
 function world() {
