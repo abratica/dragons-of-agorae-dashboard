@@ -16,7 +16,7 @@
    PICTURE the world map of Agorae, large on the overview; storyboards on the world tab
    COLOUR the show's locked palette: paper ground, ochre, rust, slate blue, forest green, a little gold
    TYPE   Cormorant Garamond titles (storybook), Inter body
-   LAYOUT sticky tab bar, one column up to 1200px; on phones the tabs move to a bottom bar and drawings open in a swipe viewer */
+   LAYOUT sticky tab bar, one column up to 1200px; on phones the tabs fold into a menu button and drawings open in a swipe viewer */
 :root{color-scheme:light dark;--paper:light-dark(#f6efdf,#1d1915);--paper2:light-dark(#efe4cc,#2a241e);--ink:light-dark(#3b332c,#efe6d6);--muted:light-dark(#7a6d5f,#b3a692);--ochre:light-dark(#b9862a,#d9a947);--rust:light-dark(#a8462b,#d0694b);--slate:light-dark(#4f6b80,#7e9db3);--forest:light-dark(#3f6b4a,#6fa07a);--gold:#d4a73a;--line:light-dark(#d9ccb0,#3d352c);--card:light-dark(#fbf7ee,#25201b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -139,7 +139,7 @@ details summary{cursor:pointer}
 .rlist{margin:0;padding-left:18px}.rlist li{margin:6px 0;line-height:1.45}
 .for-agorae{background:var(--paper2);border-left:3px solid var(--ochre);border-radius:6px;padding:10px 12px}
 /* PHONE: slim header, thumb-reach tab bar at the bottom, two-up cards, sheets instead of popups */
-nav button svg{display:none}nav button .short{display:none}
+nav button svg{display:none}.menu-btn{display:none;align-items:center;gap:8px;background:none;border:0;font:inherit;font-weight:500;color:var(--ink);padding:8px 10px;min-height:40px;border-radius:8px;cursor:pointer}.menu-btn svg{width:22px;height:22px}.top.open .menu-btn{background:var(--paper2)}nav button .short{display:none}
 .viewer{position:fixed;inset:0;z-index:50;background:rgba(20,16,12,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f6efdf;display:flex;flex-direction:column;touch-action:pan-y}
 .viewer .vimg{flex:1;display:flex;align-items:center;justify-content:center;padding:12px;min-height:0}
 .viewer .vimg img{max-width:100%;max-height:100%;border-radius:8px;object-fit:contain;transition:transform .2s}
@@ -152,16 +152,15 @@ nav button svg{display:none}nav button .short{display:none}
 .viewer .btn{text-align:center;text-decoration:none;background:var(--rust);border-color:var(--rust);color:#fff;padding:12px}
 @media(max-width:700px){
   body{font-size:16px}
-  .top{padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));gap:0}
-  .brand{font-size:1.15rem}
-  nav{position:fixed;left:0;right:0;bottom:0;z-index:20;flex-basis:auto;display:grid;grid-template-columns:repeat(8,1fr);gap:0;overflow:visible;
-    background:var(--paper);border-top:1px solid var(--line);padding:4px 2px max(4px,env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(40,32,25,.08)}
-  nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:52px;font-size:.66rem;border-radius:10px}
-  nav button svg{display:block;width:22px;height:22px}
-  nav button .long{display:none}nav button .short{display:inline}
-  nav button.active{background:none;color:var(--rust)}
-  nav button.active svg{transform:translateY(-1px)}
-  main{padding:14px 14px calc(90px + env(safe-area-inset-bottom))}
+  .brand{font-size:1.1rem}
+  .top{flex-wrap:nowrap;justify-content:space-between;padding:6px 6px 6px 14px;padding-top:max(6px,env(safe-area-inset-top))}
+  .menu-btn{display:flex}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:2px;padding:6px 8px 10px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(40,32,25,.14);max-height:calc(100vh - 60px);overflow:auto}
+  .top.open nav{display:flex}
+  nav button{display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:46px;text-align:left;font-size:1rem;color:var(--ink)}
+  nav button svg{display:block;width:20px;height:20px;color:var(--muted)}
+  nav button.active{background:var(--paper2);color:var(--rust)}nav button.active svg{color:var(--rust)}
+  main{padding:14px 14px calc(40px + env(safe-area-inset-bottom))}
   h2{font-size:1.7rem}
   .gpic{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .gpic .card{padding:8px}.gpic .card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -170,7 +169,6 @@ nav button svg{display:none}nav button .short{display:none}
   .epbar{grid-template-columns:76px 1fr}.epbar span{grid-column:2}
   dialog{max-width:none;width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:88vh}
   #modal-form{padding:18px 16px max(18px,env(safe-area-inset-bottom))}
-  .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
   .viewer button.nav{display:none}
 }
 </style>
@@ -178,6 +176,7 @@ nav button svg{display:none}nav button .short{display:none}
 <body>
 <header class="top">
   <div class="brand"><span class="crest">◆</span> The Dragons of Agorae</div>
+  <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="tabs"><span id="menu-label">Home</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav id="tabs">
     <button data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</button>
     <button data-tab="characters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.8 0 5 2.2 5 5"/></svg><span class="long">Characters</span><span class="short">People</span></button>
@@ -215,10 +214,15 @@ async function boot() {
 }
 function render() {
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+  const cur = document.querySelector(`#tabs button[data-tab="${tab}"]`); $("#menu-label").textContent = cur ? [...cur.childNodes].filter((n) => !(n.classList && n.classList.contains("short"))).map((n) => n.textContent).join("").replace(" to review", "").replace(" guide", "") : ""; menu(false);
   ({ home, characters, world, history, story, drawings, style, resources })[tab]();
   bind();
 }
 document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => { location.hash = b.dataset.tab; }));
+function menu(open) { $(".top").classList.toggle("open", open); $("#menu-btn").setAttribute("aria-expanded", open); }
+$("#menu-btn").onclick = (e) => { e.stopPropagation(); menu(!$(".top").classList.contains("open")); };
+document.addEventListener("click", (e) => { if (!e.target.closest(".top")) menu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") menu(false); });
 window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (TABS.includes(t)) { tab = t; render(); window.scrollTo(0, 0); } });
 
 const pill = (s, cls = "") => `<span class="pill ${cls}">${esc(s)}</span>`;
