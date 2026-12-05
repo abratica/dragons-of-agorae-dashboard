@@ -322,5 +322,23 @@
   "next_up": false,
   "sort": 36,
   "id": "d36"
+ },
+ {
+  "id": "d37",
+  "title": "Anara is one of the four outer continents",
+  "detail": "Locked 5 Dec 2026. The name made Andrew think of water. Which continent it is hasn't been decided; the rain-forest one (north-east on the current map) is a suggestion.",
+  "status": "locked",
+  "area": "world",
+  "next_up": false,
+  "sort": 9.5
+ },
+ {
+  "id": "d38",
+  "title": "Which continent is Anara?",
+  "detail": "The name feels like water. Suggestion: the rain-forest continent, north-east on the current map draft. Also decide whether it gets the sea-facing coast or the most rivers to match.",
+  "status": "open",
+  "area": "world",
+  "next_up": false,
+  "sort": 21.5
  }
 ]

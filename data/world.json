@@ -113,7 +113,7 @@
   "kind": "place",
   "name": "The four continents",
   "summary": "Four big lands in the corners with very different weather.",
-  "details": "Map draft: ice and tundra NW, rain and forest NE, desert and red rock SW, jungle and wetland SE. Placeholders. Empty seas between, too wide to fly.",
+  "details": "Map draft: ice and tundra NW, rain and forest NE, desert and red rock SW, jungle and wetland SE. Placeholders. Empty seas between, too wide to fly.\nOne of the four is named Anara; which one is open.",
   "image": "",
   "status": "open",
   "sort": 12,
@@ -244,5 +244,14 @@
   "image": "assets/char-twins.jpg",
   "status": "locked",
   "sort": 2.5
+ },
+ {
+  "id": "w24",
+  "kind": "place",
+  "name": "Anara",
+  "summary": "One of the four outer continents. The name feels like water.",
+  "details": "Which corner it is hasn't been decided. Suggestion: the rain-forest continent (north-east on the current map draft).",
+  "status": "open",
+  "sort": 12.5
  }
 ]
