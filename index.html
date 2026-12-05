@@ -114,6 +114,17 @@ details summary{cursor:pointer}
 @media(max-width:700px){nav{flex-basis:100%;flex-wrap:nowrap;overflow-x:auto}nav button{flex:none}}
 .portrait,.nopic{aspect-ratio:1/1;object-fit:cover;margin-bottom:10px}.nopic{display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:8px;color:var(--muted);font-size:.9rem}
 .gpic{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.gshot{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.shot{display:flex;flex-direction:column;gap:6px}.shot .btn{margin-top:auto;text-align:center;text-decoration:none}
+.tall{aspect-ratio:9/16;object-fit:cover}.nopic.tall{margin:0}
+.shot-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.code{font-family:"Cormorant Garamond",serif;font-size:1.4rem;color:var(--rust);min-width:44px}
+.fb{background:var(--paper2);border-left:3px solid var(--rust);padding:6px 8px;border-radius:4px}
+.dsum{grid-template-columns:repeat(5,minmax(0,1fr))}.dsum span{text-transform:none}@media(max-width:600px){.gshot{grid-template-columns:repeat(2,minmax(0,1fr))}.epbar{grid-template-columns:80px 1fr}.epbar span{grid-column:2}}@media(max-width:600px){.dsum{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.epbar{display:grid;grid-template-columns:90px 1fr 130px;gap:10px;align-items:center;margin:6px 0}
+.meter{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}.meter i{min-width:0}
+.meter .approved,.key.approved{background:var(--forest)}.meter .drawn,.key.drawn{background:var(--ochre)}.meter .redo,.key.redo{background:var(--rust)}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--line);margin:0 4px 0 10px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -125,6 +136,7 @@ details summary{cursor:pointer}
     <button data-tab="world">World</button>
     <button data-tab="history">History</button>
     <button data-tab="story">Story</button>
+    <button data-tab="drawings">Drawings to review</button>
     <button data-tab="style">Style guide</button>
   </nav>
 </header>
@@ -137,21 +149,24 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const words = (s) => (s || "").trim().split(/\s+/).filter(Boolean).length;
 const STAGES = ["outline", "script", "images", "voice", "edit", "posted"];
 const AREA_LABEL = { story: "Story", world: "World", dragons: "Dragons", characters: "Characters", production: "Production" };
-const FILES = ["decisions", "tasks", "seasons", "episodes", "world", "history", "phases", "style"];
-const TABS = ["home", "characters", "world", "history", "story", "style"];
+const FILES = ["decisions", "tasks", "seasons", "episodes", "world", "history", "phases", "style", "shots", "inbox"];
+const TABS = ["home", "characters", "world", "history", "story", "drawings", "style"];
+const SHOTS_DB = "https://www.notion.so/42db18b1baa48183a241f14905a1797c";
+const INBOX_DB = "https://www.notion.so/42db18b1baa4813e9e1ac94e8c7c7470";
+let epFilter = "all";
 let D = {}, tab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
 const bySort = (a, b) => ((a.season || 0) - (b.season || 0)) || ((a.sort ?? a.number ?? 0) - (b.sort ?? b.number ?? 0));
 
 async function boot() {
   try {
     const res = await Promise.all(FILES.map((f) => fetch("data/" + f + ".json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })));
-    FILES.forEach((f, i) => (D[f] = Array.isArray(res[i]) ? res[i].sort(bySort) : res[i]));
+    FILES.forEach((f, i) => (D[f] = Array.isArray(res[i]) && !["shots", "inbox"].includes(f) ? res[i].sort(bySort) : res[i]));
     render();
   } catch (e) { $("#view").innerHTML = '<div class="card"><h3>Couldn\'t load the story data</h3><p class="muted">Try refreshing the page.</p></div>'; }
 }
 function render() {
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-  ({ home, characters, world, history, story, style })[tab]();
+  ({ home, characters, world, history, story, drawings, style })[tab]();
   bind();
 }
 document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => { location.hash = b.dataset.tab; }));
@@ -232,6 +247,35 @@ function story() {
         <div class="ep-grid">${Array.from({ length: s.episode_count || 12 }, (_, i) => { const e = eps.find((x) => x.number === i + 1);
           return e ? `<div class="ep" data-ep="${esc(e.id)}"><b>E${i + 1} · ${esc(e.stage)}</b>${esc(e.title)}${stagebar(e.stage)}</div>` : `<div class="ep empty"><b>E${i + 1}</b>Not written yet</div>`; }).join("")}</div></div>`;
     }).join("")}${canon("story")}`;
+}
+
+function drawings() {
+  const all = D.shots, by = (st) => all.filter((s) => s.status === st);
+  const eps = [...new Set(all.map((s) => s.episode))];
+  const mine = (l) => epFilter === "all" ? l : l.filter((s) => String(s.episode) === epFilter);
+  const review = mine(by("drawn")), redo = mine(by("redo")), ok = mine(by("approved")), todo = mine(by("to draw"));
+  const inbox = D.inbox.filter((i) => epFilter === "all" || i.code.split("-")[0] === epFilter);
+  const open = (s) => s.url || SHOTS_DB;
+  const shotCard = (s, extra = "") => `<div class="card shot">
+      ${s.pictures[0] ? `<img class="img tall" src="${esc(s.pictures[0])}" alt="Shot ${esc(s.code)}">` : `<div class="nopic tall">Not drawn yet</div>`}
+      <div class="shot-head"><b class="code">${esc(s.code)}</b>${s.who ? `<span class="muted small">${esc(s.who)}</span>` : ""}</div>
+      <p class="small">${esc(s.moment)}</p>${extra}
+      <details><summary class="muted small">The prompt</summary><p class="small muted">${esc(s.prompt)}</p></details>
+      <a class="btn small" href="${esc(open(s))}" target="_blank" rel="noopener">Approve or redo in Notion</a></div>`;
+  const bar = (e) => { const l = all.filter((s) => s.episode === e), n = (st) => l.filter((s) => s.status === st).length;
+    return `<div class="epbar"><b>Episode ${e}</b><div class="meter">${["approved", "drawn", "redo"].map((st) => `<i class="${st.replace(" ", "")}" style="flex:${n(st)}"></i>`).join("")}<i style="flex:${n("to draw")}"></i></div><span class="muted small">${n("approved")} of ${l.length} approved</span></div>`; };
+  $("#view").innerHTML = `<h2>Drawings to review</h2>
+    <p class="muted">ChatGPT's drawings, matched to their shots. Open one in Notion and set its Status to <b>Approved</b>, or to <b>Redo</b> with a note in Feedback saying what to fix. The site catches up within half an hour.</p>
+    <div class="pipe-sum dsum">${[["To review", review.length], ["Redo", redo.length], ["Approved", ok.length], ["Not drawn yet", todo.length], ["Unsorted", inbox.length]].map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join("")}</div>
+    <div class="toolbar"><label class="small muted">Episode <select id="epf"><option value="all">All</option>${eps.map((e) => `<option value="${e}" ${String(e) === epFilter ? "selected" : ""}>Episode ${e}</option>`).join("")}</select></label></div>
+    <div class="section"><h3>To review</h3>${review.length ? `<div class="grid gshot">${review.map((s) => shotCard(s)).join("")}</div>` : `<p class="muted">Nothing waiting. When ChatGPT draws a shot and it gets sorted out of the inbox, it shows up here.</p>`}</div>
+    ${inbox.length ? `<div class="section"><h3>In the inbox, not sorted yet</h3><p class="muted small">These are in ChatGPT Images but haven't been matched to their shot yet. Ask Claude to sort the inbox.</p><div class="grid gshot">${inbox.map((i) => `<div class="card shot">${i.pictures[0] ? `<img class="img tall" src="${esc(i.pictures[0])}" alt="">` : `<div class="nopic tall">No picture attached</div>`}<div class="shot-head"><b class="code">${esc(i.code || "No code")}</b></div><a class="btn small" href="${esc(i.url || INBOX_DB)}" target="_blank" rel="noopener">Open in Notion</a></div>`).join("")}</div></div>` : ""}
+    ${redo.length ? `<div class="section"><h3>Sent back for a redo</h3><div class="grid gshot">${redo.map((s) => shotCard(s, s.feedback ? `<p class="small fb"><b>Fix:</b> ${esc(s.feedback)}</p>` : "")).join("")}</div></div>` : ""}
+    ${ok.length ? `<details class="section"><summary><h3 style="display:inline">Approved (${ok.length})</h3></summary><div class="grid gshot" style="margin-top:10px">${ok.map((s) => shotCard(s)).join("")}</div></details>` : ""}
+    <div class="section"><h3>Progress by episode</h3>${eps.map(bar).join("")}
+      <p class="muted small"><span class="key approved"></span>Approved <span class="key drawn"></span>To review <span class="key redo"></span>Redo <span class="key"></span>Not drawn</p></div>
+    ${todo.length ? `<details class="section"><summary><h3 style="display:inline">Still to draw (${todo.length})</h3></summary><ul class="todos">${todo.map((s) => `<li class="todo"><b class="code">${esc(s.code)}</b><div><p class="small" style="margin:0">${esc(s.moment)}</p></div></li>`).join("")}</ul></details>` : ""}`;
+  $("#epf").onchange = (e) => { epFilter = e.target.value; drawings(); bind(); };
 }
 
 function style() {

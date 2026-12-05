@@ -26,6 +26,8 @@ DB = {
     "art": "42db18b1baa48169b1a1f12d56c14f27",
     "style": "42db18b1baa481fc9806fb385a96e4d3",
     "workflow": "42db18b1baa4816ebd07e26ec965b7a4",
+    "shots": "42db18b1baa48183a241f14905a1797c",
+    "inbox": "42db18b1baa4813e9e1ac94e8c7c7470",
 }
 
 
@@ -194,11 +196,23 @@ def main():
         "format": [[prop(p, "Name"), prop(p, "Text") or ""] for p in sec("Format")],
     }
 
+    # Drawings: every shot with its review status, plus unsorted pictures in the ChatGPT Images inbox
+    link = lambda p: "https://www.notion.so/" + p["id"].replace("-", "")
+    shots = [{"id": p["id"], "url": link(p), "code": prop(p, "Code") or "", "season": int(num(prop(p, "Season"), 1)),
+              "episode": int(num(prop(p, "Episode"))), "shot": int(num(prop(p, "Shot"))),
+              "who": prop(p, "Who's in it") or "", "moment": prop(p, "Moment") or "", "prompt": prop(p, "Prompt") or "",
+              "status": low(prop(p, "Status")) or "to draw", "feedback": prop(p, "Feedback") or "",
+              "pictures": prop(p, "Picture") or []} for p in rows("shots")]
+    inbox = [{"id": p["id"], "url": link(p), "code": prop(p, "Shot code") or "", "pictures": prop(p, "Picture") or [],
+              "added": p["created_time"]} for p in rows("inbox") if not prop(p, "Sorted")]
+
     out = {"decisions": sorted(decisions, key=lambda x: x["sort"]), "tasks": sorted(tasks, key=lambda x: x["sort"]),
            "world": sorted(world, key=lambda x: x["sort"]), "history": sorted(history, key=lambda x: x["sort"]),
            "seasons": sorted(seasons, key=lambda x: x["number"]),
            "episodes": sorted(episodes, key=lambda x: (x["season"], x["number"])),
-           "phases": sorted(phases, key=lambda x: x["number"]), "style": style}
+           "phases": sorted(phases, key=lambda x: x["number"]), "style": style,
+           "shots": sorted(shots, key=lambda x: (x["season"], x["episode"], x["shot"])),
+           "inbox": sorted(inbox, key=lambda x: x["added"])}
     for name, val in out.items():
         with open(os.path.join(DATA, name + ".json"), "w") as f:
             json.dump(val, f, indent=1, ensure_ascii=False)
