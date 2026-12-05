@@ -28,6 +28,7 @@ DB = {
     "workflow": "42db18b1baa4816ebd07e26ec965b7a4",
     "shots": "42db18b1baa48183a241f14905a1797c",
     "inbox": "42db18b1baa4813e9e1ac94e8c7c7470",
+    "resources": "42db18b1baa4812bb0d6f0a34e5de297",
 }
 
 
@@ -212,13 +213,22 @@ def main():
     inbox = [{"id": p["id"], "url": link(p), "code": prop(p, "Shot code") or "", "pictures": prop(p, "Picture") or [],
               "added": p["created_time"]} for p in rows("inbox") if not prop(p, "Sorted")]
 
+    # Resources: writing courses and craft references, one row per lesson
+    lines = lambda s: [l.strip(" -•\t") for l in (s or "").splitlines() if l.strip(" -•\t")]
+    resources = [{"id": p["id"], "url": link(p), "title": prop(p, "Name") or "", "course": prop(p, "Course") or prop(p, "Name") or "",
+                  "teacher": prop(p, "Teacher") or "", "kind": prop(p, "Kind") or "", "lesson": prop(p, "Lesson"),
+                  "status": low(prop(p, "Status")), "summary": prop(p, "Summary") or "",
+                  "lessons": lines(prop(p, "Key lessons")), "agorae": lines(prop(p, "For Agorae")),
+                  "link": prop(p, "Link") or "", "added": p["created_time"]} for p in rows("resources")]
+
     out = {"decisions": sorted(decisions, key=lambda x: x["sort"]), "tasks": sorted(tasks, key=lambda x: x["sort"]),
            "world": sorted(world, key=lambda x: x["sort"]), "history": sorted(history, key=lambda x: x["sort"]),
            "seasons": sorted(seasons, key=lambda x: x["number"]),
            "episodes": sorted(episodes, key=lambda x: (x["season"], x["number"])),
            "phases": sorted(phases, key=lambda x: x["number"]), "style": style,
            "shots": sorted(shots, key=lambda x: (x["season"], x["episode"], x["shot"])),
-           "inbox": sorted(inbox, key=lambda x: x["added"])}
+           "inbox": sorted(inbox, key=lambda x: x["added"]),
+           "resources": sorted(resources, key=lambda x: x["added"])}
     for name, val in out.items():
         with open(os.path.join(DATA, name + ".json"), "w") as f:
             json.dump(val, f, indent=1, ensure_ascii=False)
