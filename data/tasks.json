@@ -1,0 +1,66 @@
+[
+ {
+  "id": "t01",
+  "title": "Write Season 1, episodes 6 to 12",
+  "detail": "Finish the but/therefore chain for the rest of Rockville.",
+  "area": "story",
+  "status": "todo",
+  "sort": 1
+ },
+ {
+  "id": "t02",
+  "title": "Map Season 1 as 12 beats",
+  "detail": "One line per episode before writing more scripts (workflow phase 4).",
+  "area": "story",
+  "status": "todo",
+  "sort": 2
+ },
+ {
+  "id": "t03",
+  "title": "Name the dog",
+  "detail": "Charlie should name it, maybe in episode 6.",
+  "area": "characters",
+  "status": "todo",
+  "sort": 3
+ },
+ {
+  "id": "t04",
+  "title": "Pick Charlie's dragon and continent",
+  "detail": "Which of the four children is tied to Charlie's family, and where.",
+  "area": "dragons",
+  "status": "todo",
+  "sort": 4
+ },
+ {
+  "id": "t05",
+  "title": "Name the four kingdoms",
+  "detail": "Plus a ruling family for each.",
+  "area": "world",
+  "status": "todo",
+  "sort": 5
+ },
+ {
+  "id": "t06",
+  "title": "Decide what the tree crest means",
+  "detail": "The gold tree on red banner in Rockville's square.",
+  "area": "production",
+  "status": "todo",
+  "sort": 6
+ },
+ {
+  "id": "t07",
+  "title": "Storyboard episodes 2 to 5 in the final style",
+  "detail": "Episode 1 is done. Feed one twin portrait as the reference every time.",
+  "area": "production",
+  "status": "todo",
+  "sort": 7
+ },
+ {
+  "id": "t08",
+  "title": "Read episodes 1 to 5 out loud",
+  "detail": "Check the narrator voice and timing against 60 to 90 seconds.",
+  "area": "production",
+  "status": "todo",
+  "sort": 8
+ }
+]

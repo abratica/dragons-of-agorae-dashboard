@@ -1,0 +1,82 @@
+[
+ {
+  "id": "h01",
+  "era": "Before people",
+  "title": "One land, one fire",
+  "detail": "The mother lives at the fire in the middle of a single landmass. One clutch of four hatches there, the only one ever.",
+  "status": "locked",
+  "sort": 1
+ },
+ {
+  "id": "h02",
+  "era": "Before people",
+  "title": "The children leave",
+  "detail": "Grown, the four do what young animals do and each flies off to find ground of its own.",
+  "status": "locked",
+  "sort": 2
+ },
+ {
+  "id": "h03",
+  "era": "Millions of years",
+  "title": "The drift",
+  "detail": "The land splits into five and slides apart an inch a year. Nobody's fault. Each trip home is longer than the last.",
+  "status": "locked",
+  "sort": 3
+ },
+ {
+  "id": "h04",
+  "era": "Millions of years",
+  "title": "The last flights home",
+  "detail": "One by one each child makes a last flight home, then stays where it is. The mother never leaves; the middle is the nest.",
+  "status": "locked",
+  "sort": 4
+ },
+ {
+  "id": "h05",
+  "era": "Early people",
+  "title": "Families bond with dragons",
+  "detail": "On each continent one family becomes tied to its dragon. For Charlie's line it starts with a dragon hunter. How hunting turned into a bond is open.",
+  "status": "open",
+  "sort": 5
+ },
+ {
+  "id": "h06",
+  "era": "Early people",
+  "title": "Four kingdoms",
+  "detail": "The bonded families and their lands become four kingdoms, the ones on Maren's printed map.",
+  "status": "open",
+  "sort": 6
+ },
+ {
+  "id": "h07",
+  "era": "Recent centuries",
+  "title": "The harvest",
+  "detail": "People start taking a resource from the fire at the center. It becomes something nobody can live without. What it does is open.",
+  "status": "open",
+  "sort": 7
+ },
+ {
+  "id": "h08",
+  "era": "Now",
+  "title": "The mother weakens",
+  "detail": "She's getting old, and the harvest wears her down faster. Each continent feels the fire failing differently, and nobody can tell it's one problem.",
+  "status": "locked",
+  "sort": 8
+ },
+ {
+  "id": "h09",
+  "era": "Unknown",
+  "title": "Rockville is sealed",
+  "detail": "A town nobody can leave and no map shows. Who sealed it, when, and why are open. The leading idea is an ark.",
+  "status": "open",
+  "sort": 9
+ },
+ {
+  "id": "h10",
+  "era": "Season 1",
+  "title": "The twins turn seventeen",
+  "detail": "Charlie and Luke take the walk. Episode 1 starts the night before.",
+  "status": "locked",
+  "sort": 10
+ }
+]

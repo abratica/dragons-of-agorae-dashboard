@@ -120,26 +120,6 @@
   "id": "w12"
  },
  {
-  "kind": "lore",
-  "name": "The drift",
-  "summary": "One landmass split into five over millions of years.",
-  "details": "Nobody's fault. A dragon picks its ground, the ground moves an inch a year, and one day the trip home is too far.",
-  "image": "",
-  "status": "locked",
-  "sort": 13,
-  "id": "w13"
- },
- {
-  "kind": "lore",
-  "name": "The harvest",
-  "summary": "A Spice-like resource that comes from the mother's fire.",
-  "details": "One source, it only exists because she tends the fire, and nobody can quit. What it does for people is still open.",
-  "image": "",
-  "status": "open",
-  "sort": 14,
-  "id": "w14"
- },
- {
   "kind": "style",
   "name": "Final style: storybook gone dark",
   "summary": "Episode 1 storyboard in the locked style.",
@@ -218,5 +198,41 @@
   "status": "idea",
   "sort": 22,
   "id": "w22"
+ },
+ {
+  "id": "k1",
+  "kind": "kingdom",
+  "name": "North-west kingdom",
+  "summary": "Ice and tundra (placeholder climate). Tied to one of the four children.",
+  "details": "Name, ruling family and its history with its dragon: to decide.\nHow it handles the harvest: to decide. The sketch has four stances to hand out: takes the most and says the fire is fine; knows but won't stop unless the others do; can't survive without it; barely takes and pays for the others.",
+  "status": "open",
+  "sort": 31
+ },
+ {
+  "id": "k2",
+  "kind": "kingdom",
+  "name": "North-east kingdom",
+  "summary": "Rain and forest (placeholder climate). Tied to one of the four children.",
+  "details": "Name, ruling family and its history with its dragon: to decide.\nHow it handles the harvest: to decide. The sketch has four stances to hand out: takes the most and says the fire is fine; knows but won't stop unless the others do; can't survive without it; barely takes and pays for the others.",
+  "status": "open",
+  "sort": 32
+ },
+ {
+  "id": "k3",
+  "kind": "kingdom",
+  "name": "South-west kingdom",
+  "summary": "Desert and red rock (placeholder climate). Tied to one of the four children.",
+  "details": "Name, ruling family and its history with its dragon: to decide.\nHow it handles the harvest: to decide. The sketch has four stances to hand out: takes the most and says the fire is fine; knows but won't stop unless the others do; can't survive without it; barely takes and pays for the others.",
+  "status": "open",
+  "sort": 33
+ },
+ {
+  "id": "k4",
+  "kind": "kingdom",
+  "name": "South-east kingdom",
+  "summary": "Jungle and wetland (placeholder climate). Tied to one of the four children.",
+  "details": "Name, ruling family and its history with its dragon: to decide.\nHow it handles the harvest: to decide. The sketch has four stances to hand out: takes the most and says the fire is fine; knows but won't stop unless the others do; can't survive without it; barely takes and pays for the others.",
+  "status": "open",
+  "sort": 34
  }
 ]

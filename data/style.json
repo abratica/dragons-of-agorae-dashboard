@@ -1,0 +1,85 @@
+{
+ "palette": [
+  {
+   "name": "Paper",
+   "hex": "#f6efdf"
+  },
+  {
+   "name": "Ochre",
+   "hex": "#c9962f"
+  },
+  {
+   "name": "Rust",
+   "hex": "#a8462b"
+  },
+  {
+   "name": "Slate blue",
+   "hex": "#4f6b80"
+  },
+  {
+   "name": "Forest green",
+   "hex": "#3f6b4a"
+  },
+  {
+   "name": "Gold",
+   "hex": "#d4a73a"
+  }
+ ],
+ "palette_note": "Swatches are close matches to the locked storyboard, not sampled values.",
+ "rules": [
+  [
+   "Look",
+   "An illustrated children's book that's about to get dark. Paper-grain texture in every frame."
+  ],
+  [
+   "Faces",
+   "Blank faces with dot eyes and no nose. Posture and framing carry the emotion; the narrator does the acting."
+  ],
+  [
+   "Telling the twins apart",
+   "Same face and build. Hair is the only difference: Luke spiky and sticking up, Charlie curly and round. Luke carries a big rucksack, Charlie a book and satchel."
+  ],
+  [
+   "Townspeople",
+   "Background figures stay identical and blank. Hollis is the one exception: curly grey hair and beard, so he reads as a person at once."
+  ],
+  [
+   "Palette",
+   "Ochre, rust, slate blue, forest green and a little gold in every Rockville frame. Break it when Charlie steps out of the woods."
+  ],
+  [
+   "Consistency",
+   "Generate one twin portrait and feed it as the reference for both boys every time. Save the turnaround sheet as the character bible."
+  ],
+  [
+   "The woods",
+   "No paths or signposts in the woods around Rockville."
+  ]
+ ],
+ "format": [
+  [
+   "Length",
+   "60 to 90 seconds, about 250 spoken words, 12 to 18 images."
+  ],
+  [
+   "Narrator",
+   "Past tense, third person, like someone recounting a legend."
+  ],
+  [
+   "Opening",
+   "Every episode opens on an image that stands alone. Never 'previously'."
+  ],
+  [
+   "Structure",
+   "Hook (0-3s), Where we are (3-15s), But (15-40s), Therefore, a choice (40-60s), Turn (last 3-5s), Tag under 2s. Write the hook and the turn first."
+  ],
+  [
+   "Locations",
+   "One per episode where possible, two at most."
+  ],
+  [
+   "Season ending",
+   "End on a 'but', never a 'therefore'."
+  ]
+ ]
+}

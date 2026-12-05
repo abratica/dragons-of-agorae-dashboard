@@ -91,18 +91,39 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 nav button,.btn{min-height:40px}
 #modal-form input,#modal-form textarea,#modal-form select{font-size:16px;background:var(--paper);color:var(--ink)}
 
+
+.todos{list-style:none;padding:0;margin:0}
+.todo{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid var(--line)}
+.todo p{margin:4px 0 0}
+.box{flex:none;width:18px;height:18px;border:2px solid var(--muted);border-radius:4px;margin-top:3px}.box.done{background:var(--forest);border-color:var(--forest)}
+.phases{display:flex;flex-wrap:wrap;gap:6px}.ph{padding:6px 10px;border-radius:8px;background:var(--paper2);font-size:.85rem}.ph b{margin-right:6px;color:var(--ochre)}
+.ph.current{background:var(--rust);color:#fff}.ph.current b{color:#fff}.ph.done{background:var(--forest);color:#fff}.ph.done b{color:#fff}
+details summary{cursor:pointer}
+.timeline{list-style:none;padding:0;margin:20px 0;border-left:3px solid var(--line);margin-left:8px}
+.timeline .era{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.3rem;color:var(--ochre);margin:22px 0 6px -14px;padding-left:0;background:var(--paper);display:inline-block}
+.timeline .beat{position:relative;padding:4px 0 12px 22px}.timeline .beat::before{content:"";position:absolute;left:-8px;top:10px;width:13px;height:13px;border-radius:50%;background:var(--forest)}
+.timeline .beat.open::before{background:var(--paper);border:3px solid var(--ochre);width:7px;height:7px}
+.timeline h4{margin:0 0 2px;font-size:1.05rem}.timeline p{margin:0;max-width:70ch}
+.pipe-sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:8px}.pipe-sum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.pipe-sum b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.8rem;line-height:1}.pipe-sum span{font-size:.8rem;color:var(--muted);text-transform:capitalize}
+@media(max-width:600px){.pipe-sum{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.swatches div{display:flex;flex-direction:column;gap:2px}.swatches i{height:64px;border-radius:10px;border:1px solid var(--line)}.swatches span{font-size:.8rem;color:var(--muted)}
+.rules dt{font-weight:600;margin-top:10px}.rules dd{margin:2px 0 0;color:var(--muted)}
+.script{white-space:pre-wrap;font-family:Georgia,serif;font-size:1.02rem;line-height:1.6;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;max-height:55vh;overflow:auto}
+#modal-form h3{margin-top:0}
+@media(max-width:700px){nav{flex-basis:100%;flex-wrap:nowrap;overflow-x:auto}nav button{flex:none}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand"><span class="crest">◆</span> The Dragons of Agorae</div>
   <nav id="tabs">
-    <button data-tab="overview" class="active">Overview</button>
-    <button data-tab="decisions">Decisions</button>
-    <button data-tab="seasons">Seasons</button>
-    <button data-tab="pipeline">Pipeline</button>
+    <button data-tab="home" class="active">Home</button>
+    <button data-tab="characters">Characters</button>
     <button data-tab="world">World</button>
-    <button data-tab="workflow">Workflow</button>
+    <button data-tab="history">History</button>
+    <button data-tab="story">Story</button>
+    <button data-tab="style">Style guide</button>
   </nav>
 </header>
 <main id="view"><p class="muted">Opening the binder…</p></main>
@@ -113,256 +134,129 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const words = (s) => (s || "").trim().split(/\s+/).filter(Boolean).length;
 const STAGES = ["outline", "script", "images", "voice", "edit", "posted"];
-const STATUSES = ["open", "locked", "idea", "dropped"];
-const STATUS_LABEL = { open: "Open question", locked: "Locked (canon)", idea: "Brainstorm", dropped: "Dropped" };
-const AREAS = ["story", "world", "dragons", "characters", "production"];
-const KINDS = ["character", "dragon", "place", "lore", "style", "map"];
-const WORD_TARGET = 250;
-const TABLES = { decisions: "sort", seasons: "number", episodes: "number", world: "sort", phases: "number" };
-let D = { decisions: [], seasons: [], episodes: [], world: [], phases: [] };
-let tab = (location.hash.slice(1) || "overview");
-let db = null, loaded = new Set(), renderQueued = false;
-
-function queueRender() { if (renderQueued) return; renderQueued = true; requestAnimationFrame(() => { renderQueued = false; if (!$("#modal").open) render(false); }); }
+const AREA_LABEL = { story: "Story", world: "World", dragons: "Dragons", characters: "Characters", production: "Production" };
+const FILES = ["decisions", "tasks", "seasons", "episodes", "world", "history", "phases", "style"];
+const TABS = ["home", "characters", "world", "history", "story", "style"];
+let D = {}, tab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+const bySort = (a, b) => ((a.season || 0) - (b.season || 0)) || ((a.sort ?? a.number ?? 0) - (b.sort ?? b.number ?? 0));
 
 async function boot() {
   try {
-    const res = await Promise.all(Object.keys(TABLES).map((t) => fetch("data/" + t + ".json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(t); return r.json(); })));
-    Object.keys(TABLES).forEach((t, i) => { D[t] = res[i].sort((a, b) => ((a.season || 0) - (b.season || 0)) || ((a[TABLES[t]] ?? 0) - (b[TABLES[t]] ?? 0))); });
-    render(false);
-  } catch (err) { $("#view").innerHTML = '<div class="card"><h3>Couldn\'t load the story data</h3><p class="muted">Try refreshing the page.</p></div>'; }
+    const res = await Promise.all(FILES.map((f) => fetch("data/" + f + ".json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })));
+    FILES.forEach((f, i) => (D[f] = Array.isArray(res[i]) ? res[i].sort(bySort) : res[i]));
+    render();
+  } catch (e) { $("#view").innerHTML = '<div class="card"><h3>Couldn\'t load the story data</h3><p class="muted">Try refreshing the page.</p></div>'; }
 }
-async function save() {}
-async function del() { return false; }
-function render(top = true) { renderTab(); if (top) window.scrollTo(0, 0); }
-window.addEventListener("hashchange", () => { tab = location.hash.slice(1) || "overview"; render(); });
-// ---------- tabs ----------
-document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => { tab = b.dataset.tab; location.hash = tab; render(); }));
-function renderTab() {
+function render() {
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-  ({ overview, decisions, seasons, pipeline, world, workflow }[tab] || overview)();
+  ({ home, characters, world, history, story, style })[tab]();
+  bind();
 }
+document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => { location.hash = b.dataset.tab; }));
+window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (TABS.includes(t)) { tab = t; render(); window.scrollTo(0, 0); } });
 
-const pill = (s, cls = s) => `<span class="pill ${cls}">${esc(s)}</span>`;
+const pill = (s, cls = "") => `<span class="pill ${cls}">${esc(s)}</span>`;
+const status = (s) => s === "locked" ? "" : s === "open" ? pill("open", "open") : s === "idea" ? pill("idea", "idea") : s ? pill(s, "dropped") : "";
 const stagebar = (stage) => `<div class="stagebar">${STAGES.map((s, i) => `<i class="${i <= STAGES.indexOf(stage) ? "on" : ""}"></i>`).join("")}</div>`;
-const decCard = (d) => `<div class="card click" data-dec="${d.id}">${d.next_up ? pill("Next up", "next") : ""}${pill(d.area, "")}<h4>${esc(d.title)}</h4>${d.detail ? `<p class="muted small">${esc(d.detail).slice(0, 220)}${d.detail.length > 220 ? "…" : ""}</p>` : ""}</div>`;
+const entry = (w) => `<div class="card click" data-world="${esc(w.id)}">${w.image ? `<img class="img" src="${esc(w.image)}" alt="" style="margin-bottom:8px">` : ""}${status(w.status)}<h4>${esc(w.name)}</h4><p class="muted small">${esc(w.summary || "")}</p></div>`;
+const canon = (area) => {
+  const l = D.decisions.filter((d) => d.area === area && d.status === "locked");
+  return l.length ? `<div class="section"><h3>Locked</h3><div class="grid g2">${l.map((d) => `<div class="card"><h4>${esc(d.title)}</h4><p class="muted small">${esc(d.detail)}</p></div>`).join("")}</div></div>` : "";
+};
 
-function bindCards(root = $("#view")) {
-  root.querySelectorAll("[data-dec]").forEach((el) => el.onclick = () => editDecision(D.decisions.find((x) => x.id === el.dataset.dec)));
-  root.querySelectorAll("[data-ep]").forEach((el) => el.onclick = () => {
-    const [s, n, id] = el.dataset.ep.split("|");
-    editEpisode(id ? D.episodes.find((x) => x.id == id) : { season: +s, number: +n, stage: "outline" });
-  });
-  root.querySelectorAll("[data-world]").forEach((el) => el.onclick = () => editWorld(D.world.find((x) => x.id === el.dataset.world)));
-  root.querySelectorAll("[data-season]").forEach((el) => el.onclick = () => editSeason(D.seasons.find((x) => x.id === el.dataset.season)));
-  root.querySelectorAll("[data-phase]").forEach((el) => el.onclick = () => editPhase(D.phases.find((x) => x.id === el.dataset.phase)));
-  root.querySelectorAll("img.img").forEach((im) => im.onclick = (e) => { e.stopPropagation(); lightbox(im.src); });
-}
-
-// ---------- views ----------
-function overview() {
-  const next = D.decisions.filter((d) => d.next_up && d.status === "open");
-  const open = D.decisions.filter((d) => d.status === "open");
-  const locked = D.decisions.filter((d) => d.status === "locked");
-  const posted = D.episodes.filter((e) => e.stage === "posted").length;
-  const scripted = D.episodes.filter((e) => STAGES.indexOf(e.stage) >= 1).length;
+function home() {
+  const decide = D.decisions.filter((d) => d.status === "open").sort((a, b) => (b.next_up - a.next_up) || (a.sort - b.sort));
+  const tasks = D.tasks.filter((t) => t.status !== "done");
+  const done = D.tasks.filter((t) => t.status === "done");
+  const ideas = D.decisions.filter((d) => d.status === "idea");
+  const dropped = D.decisions.filter((d) => d.status === "dropped");
   const phase = D.phases.find((p) => p.status === "current");
-  const inFlight = D.episodes.filter((e) => e.stage !== "posted" && STAGES.indexOf(e.stage) >= 1);
   const s1 = D.seasons.find((s) => s.number === 1);
-  const s1done = D.episodes.filter((e) => e.season === 1 && STAGES.indexOf(e.stage) >= 1).length;
-  const headline = next[0] ? `Next call: ${esc(next[0].title)}` : `${open.length} open questions, ${locked.length} things locked`;
+  const scripted = D.episodes.filter((e) => e.season === 1 && STAGES.indexOf(e.stage) >= 1).length;
+  const row = (t, kind) => `<li class="todo"><span class="box ${t.status === "done" ? "done" : ""}"></span><div><b>${esc(t.title)}</b> ${t.next_up ? pill("Next up", "next") : ""}${pill(AREA_LABEL[t.area] || t.area)}${t.detail ? `<p class="muted small">${esc(t.detail)}</p>` : ""}</div></li>`;
   $("#view").innerHTML = `
     <div class="hero">
-      <div><p class="muted">${s1 ? `Season 1, ${esc(s1.title)}: ${s1done} of ${s1.episode_count || 12} episodes scripted` : "Your production binder"}</p>
-      <h2>${headline}</h2>
-      <p class="muted">Locked is canon, open is waiting on you, brainstorm is ideas not yet ruled in or out.</p>
-      <a class="btn primary" style="text-decoration:none;display:inline-flex;align-items:center" href="#decisions">Open the decisions board</a></div>
-      <img class="img" src="assets/world-map-current.jpg" alt="Draft world map: four continents in the corners, a small volcanic one on the equator">
-    </div>
-    <div class="section"></div>
-    <div class="grid g4">
-      <div class="card"><div class="stat">${locked.length}</div><div class="muted">locked decisions</div></div>
-      <div class="card"><div class="stat">${open.length}</div><div class="muted">open questions</div></div>
-      <div class="card"><div class="stat">${scripted}<span class="muted" style="font-size:1.2rem"> / ${D.seasons.reduce((a, s) => a + (s.episode_count || 12), 0)}</span></div><div class="muted">episodes scripted</div></div>
-      <div class="card"><div class="stat">${posted}</div><div class="muted">episodes posted</div></div>
+      <div><p class="muted">${s1 ? `Season 1, ${esc(s1.title)}: ${scripted} of ${s1.episode_count} episodes scripted${phase ? ` · Workflow phase: ${esc(phase.name)}` : ""}` : ""}</p>
+      <h2>${decide.length} calls to make, ${tasks.length} things to do</h2>
+      <p class="muted">The top three calls are flagged next up.</p></div>
+      <img class="img" src="assets/world-map-current.jpg" alt="Draft world map">
     </div>
     <div class="section grid g2">
-      <div>
-        <h3>Waiting on you</h3>
-        ${next.length ? next.map(decCard).join("") : `<p class="muted">Nothing flagged. </p>`}
-        ${phase ? `<h3 style="margin-top:20px">Current workflow phase</h3><div class="card click phase current" data-phase="${phase.id}"><div class="num">${phase.number}</div><div><h4>${esc(phase.name)}</h4><p class="muted small">${esc(phase.notes || "")}</p></div></div>` : ""}
-      </div>
-      <div>
-        <h3>In production</h3>
-        ${inFlight.length ? inFlight.slice(0, 8).map((e) => `<div class="card click" data-ep="${e.season}|${e.number}|${e.id}"><b class="muted small">S${e.season} · E${e.number}</b><h4>${esc(e.title || "Untitled")}</h4>${pill(e.stage, "")} <span class="small ${words(e.script) > WORD_TARGET * 1.25 ? "wc over" : "muted"}">${words(e.script)} words</span>${stagebar(e.stage)}</div>`).join("") : `<p class="muted">No episodes in progress.</p>`}
+      <div><h3>Decide</h3><ul class="todos">${decide.map((d) => row(d)).join("")}</ul></div>
+      <div><h3>Do</h3><ul class="todos">${tasks.map((t) => row(t)).join("")}</ul>
+        ${done.length ? `<details><summary class="muted">Done (${done.length})</summary><ul class="todos">${done.map((t) => row(t)).join("")}</ul></details>` : ""}
+        <h3 style="margin-top:22px">Workflow</h3>
+        <div class="phases">${D.phases.map((p) => `<div class="ph ${esc(p.status)}" title="${esc(p.description)}"><b>${p.number}</b>${esc(p.name)}</div>`).join("")}</div>
       </div>
     </div>
-`;
-  bindCards();
+    <details class="section"><summary><h3 style="display:inline">Parked ideas (${ideas.length})</h3></summary><div class="grid g2" style="margin-top:10px">${ideas.map((d) => `<div class="card">${pill(AREA_LABEL[d.area] || d.area)}<h4>${esc(d.title)}</h4><p class="muted small">${esc(d.detail)}</p></div>`).join("")}</div></details>
+    <details class="section"><summary><h3 style="display:inline">Dropped (${dropped.length})</h3></summary><div class="grid g2" style="margin-top:10px">${dropped.map((d) => `<div class="card"><h4>${esc(d.title)}</h4><p class="muted small">${esc(d.detail)}</p></div>`).join("")}</div></details>`;
 }
 
-function decisions() {
-  const area = sessionStorage.getItem("area") || "";
-  const list = D.decisions.filter((d) => !area || d.area === area);
-  $("#view").innerHTML = `
-    <h2>Decisions</h2>
-    <div class="toolbar">
-      
-      <select id="area"><option value="">All areas</option>${AREAS.map((a) => `<option ${a === area ? "selected" : ""}>${a}</option>`).join("")}</select>
-      <span class="muted small">Locked is canon. Open is waiting on a call. Brainstorm is ideas not ruled in or out.</span>
-    </div>
-    <div class="cols">${["open", "locked", "idea", "dropped"].map((st) => {
-      const items = list.filter((d) => d.status === st).sort((a, b) => (b.next_up - a.next_up) || (a.sort - b.sort));
-      return `<div class="col"><h3>${STATUS_LABEL[st]} <span class="muted">${items.length}</span></h3>${items.map(decCard).join("")}</div>`;
-    }).join("")}</div>`;
-  
-  $("#area").onchange = (e) => { sessionStorage.setItem("area", e.target.value); decisions(); };
-  bindCards();
-}
-
-function seasons() {
-  $("#view").innerHTML = `<h2>Seasons</h2><p class="muted">Each tile is an episode. Click one to read it. The beat is its link in the but/therefore chain.</p>` +
-    D.seasons.map((s) => {
-      const eps = D.episodes.filter((e) => e.season === s.number);
-      const n = Math.max(s.episode_count || 12, ...eps.map((e) => e.number), 0);
-      return `<div class="section card">
-        <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
-          <div><h3>Season ${s.number}: ${esc(s.title)}</h3>
-          <p class="small">${s.dragon ? `<b>Dragon:</b> ${esc(s.dragon)} · ` : ""}${s.continent ? `<b>Where:</b> ${esc(s.continent)}` : ""}</p>
-          <p class="muted">${esc(s.logline || "")}</p></div>
-          <button class="btn ghost small" data-season="${s.id}">Details</button>
-        </div>
-        <div class="ep-grid">${Array.from({ length: n }, (_, i) => {
-          const e = eps.find((x) => x.number === i + 1);
-          return e ? `<div class="ep" data-ep="${s.number}|${i + 1}|${e.id}"><b>E${i + 1}${e.beat ? " · " + esc(e.beat) : ""}</b>${esc(e.title || "Untitled")}${stagebar(e.stage)}</div>`
-                   : `<div class="ep empty"><b>E${i + 1}</b>Not written yet</div>`;
-        }).join("")}</div></div>`;
-    }).join("");
-  bindCards();
-}
-
-function pipeline() {
-  $("#view").innerHTML = `<h2>Episode pipeline</h2><p class="muted">Every episode moves left to right. Target is about ${WORD_TARGET} words, 60 to 90 seconds narrated.</p>
-    <div class="pipe">${STAGES.map((st) => {
-      const eps = D.episodes.filter((e) => e.stage === st);
-      return `<div class="col"><h3 style="text-transform:capitalize">${st} <span class="muted">${eps.length}</span></h3>${eps.map((e) => {
-        const w = words(e.script);
-        return `<div class="card click" data-ep="${e.season}|${e.number}|${e.id}"><b class="muted small">S${e.season} · E${e.number}</b><h4>${esc(e.title || "Untitled")}</h4>${w ? `<span class="small wc ${w > WORD_TARGET * 1.25 ? "over" : "ok"}">${w} words</span>` : ""}</div>`;
-      }).join("")}</div>`;
-    }).join("")}</div>`;
-  bindCards();
+function characters() {
+  const k = (kind) => D.world.filter((w) => w.kind === kind);
+  $("#view").innerHTML = `<h2>Characters</h2>
+    <div class="section"><h3>People</h3><div class="grid g3">${k("character").map(entry).join("")}</div></div>
+    <div class="section"><h3>Dragons</h3><div class="grid g3">${k("dragon").map(entry).join("")}</div></div>
+    ${canon("characters")}${canon("dragons")}`;
 }
 
 function world() {
-  const kind = sessionStorage.getItem("kind") || "";
-  const list = D.world.filter((w) => !kind || w.kind === kind);
+  const k = (kind) => D.world.filter((w) => w.kind === kind);
   $("#view").innerHTML = `<h2>World</h2>
-    <div class="toolbar">
-    <select id="kind"><option value="">Everything</option>${KINDS.map((k) => `<option ${k === kind ? "selected" : ""}>${k}</option>`).join("")}</select></div>
-    ${KINDS.filter((k) => !kind || k === kind).map((k) => {
-      const items = list.filter((w) => w.kind === k);
-      if (!items.length) return "";
-      return `<div class="section"><h3 style="text-transform:capitalize">${k}${k.endsWith("s") ? "" : "s"}</h3><div class="grid g3">${items.map((w) => `
-        <div class="card click" data-world="${w.id}">${w.image ? `<img class="img" src="${esc(w.image)}" alt="" style="margin-bottom:8px">` : ""}
-        ${w.status && w.status !== "locked" ? pill(w.status) : ""}<h4>${esc(w.name)}</h4><p class="muted small">${esc(w.summary || "")}</p></div>`).join("")}</div></div>`;
-    }).join("")}`;
-  
-  $("#kind").onchange = (e) => { sessionStorage.setItem("kind", e.target.value); world(); };
-  bindCards();
+    <img class="img" src="assets/world-map-current.jpg" alt="Draft world map">
+    <div class="section"><h3>Places</h3><div class="grid g3">${k("place").map(entry).join("")}</div></div>
+    <div class="section"><h3>Kingdoms</h3><div class="grid g2">${k("kingdom").map(entry).join("")}</div></div>
+    <div class="section"><h3>Maps</h3><div class="grid g2">${k("map").map(entry).join("")}</div></div>
+    ${canon("world")}`;
 }
 
-function workflow() {
-  $("#view").innerHTML = `<h2>Workflow</h2><p class="muted">The seven phases from your Story Workflow guide. The highlighted phase is where things stand now.</p>
-    <div class="grid">${D.phases.map((p) => `<div class="card click phase ${p.status === "current" ? "current" : ""}" data-phase="${p.id}">
-      <div class="num">${p.number}</div><div style="flex:1"><h4>${esc(p.name)} ${p.status === "done" ? pill("done", "locked") : p.status === "current" ? pill("current", "next") : ""}</h4>
-      <p class="small">${esc(p.description || "")}</p>${p.notes ? `<p class="muted small">${esc(p.notes)}</p>` : ""}</div></div>`).join("")}</div>`;
-  bindCards();
+function history() {
+  let era = "";
+  $("#view").innerHTML = `<h2>History</h2><p class="muted">From the first fire to the night before the walk. Open beats still have a blank in them.</p>
+    <ol class="timeline">${D.history.map((h) => { const head = h.era !== era ? `<li class="era">${esc(h.era)}</li>` : ""; era = h.era;
+      return head + `<li class="beat ${esc(h.status)}"><h4>${esc(h.title)} ${status(h.status)}</h4><p>${esc(h.detail)}</p></li>`; }).join("")}</ol>`;
 }
 
-// ---------- editors ----------
-function openModal(html, onSubmit, onDelete) {
-  const f = $("#modal-form"), m = $("#modal");
-  f.innerHTML = html + `<div class="actions"><span class="muted small">Read-only. Changes go in through Claude.</span><button type="button" class="btn primary" id="m-cancel">Close</button></div>`;
-  f.querySelectorAll("input,textarea").forEach((x) => (x.readOnly = true));
-  f.querySelectorAll("select,input[type=checkbox]").forEach((x) => (x.disabled = true));
-  f.onsubmit = async (e) => {
-    e.preventDefault();
-    const v = Object.fromEntries(new FormData(f).entries());
-    f.querySelectorAll("input[type=checkbox]").forEach((c) => (v[c.name] = c.checked));
-    try { await onSubmit(v); m.close(); render(); } catch {}
-  };
-  $("#m-cancel").onclick = () => m.close();
-  if (false) $("#m-del").onclick = async (ev) => { const b = ev.currentTarget; if (b.dataset.sure) { if (await onDelete()) { m.close(); render(); } } else { b.dataset.sure = 1; b.textContent = "Click again to delete"; b.classList.add("danger"); } };
-  m.showModal();
-  return f;
-}
-const opt = (arr, cur, labels = {}) => arr.map((a) => `<option value="${a}" ${a === cur ? "selected" : ""}>${labels[a] || a}</option>`).join("");
-
-function editDecision(d) {
-  openModal(`<h3>${d.id ? "Decision" : "New decision"}</h3>
-    <label>Question or decision<input name="title" value="${esc(d.title)}" required></label>
-    <div class="row"><label>Status<select name="status">${opt(STATUSES, d.status, STATUS_LABEL)}</select></label>
-    <label>Area<select name="area">${opt(AREAS, d.area)}</select></label></div>
-    <label>Details, options, what we chose and why<textarea name="detail" style="min-height:180px">${esc(d.detail)}</textarea></label>
-    <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="next_up" ${d.next_up ? "checked" : ""}> Next up (show on Overview)</label>`,
-    (v) => save("decisions", { ...v, id: d.id }), d.id && (() => del("decisions", d.id)));
+function story() {
+  const count = (st) => D.episodes.filter((e) => e.stage === st).length;
+  $("#view").innerHTML = `<h2>Story</h2>
+    <div class="pipe-sum">${STAGES.map((s) => `<div><b>${count(s)}</b><span>${s}</span></div>`).join("")}</div>
+    ${D.seasons.map((s) => {
+      const eps = D.episodes.filter((e) => e.season === s.number);
+      return `<div class="section card"><h3>Season ${s.number}: ${esc(s.title)}</h3>
+        <p class="small"><b>Dragon:</b> ${esc(s.dragon)} · <b>Where:</b> ${esc(s.continent)}</p><p class="muted">${esc(s.logline)}</p>
+        <div class="ep-grid">${Array.from({ length: s.episode_count || 12 }, (_, i) => { const e = eps.find((x) => x.number === i + 1);
+          return e ? `<div class="ep" data-ep="${esc(e.id)}"><b>E${i + 1} · ${esc(e.stage)}</b>${esc(e.title)}${stagebar(e.stage)}</div>` : `<div class="ep empty"><b>E${i + 1}</b>Not written yet</div>`; }).join("")}</div></div>`;
+    }).join("")}${canon("story")}`;
 }
 
-function editEpisode(e) {
-  const f = openModal(`<h3>Season ${e.season} · Episode ${e.number}</h3>
-    <div class="row"><label>Title<input name="title" value="${esc(e.title)}"></label>
-    <label>Beat<select name="beat">${opt(["", "setup", "but", "therefore"], e.beat || "")}</select></label>
-    <label>Stage<select name="stage">${opt(STAGES, e.stage)}</select></label></div>
-    <label>One-line summary<input name="summary" value="${esc(e.summary)}"></label>
-    <div class="structure">Hook (0-3s) → Where we are (3-15s) → But (15-40s) → Therefore, a choice (40-60s) → Turn (last 3-5s) → Tag. Write the hook and the turn first.</div>
-    <label>Script <span class="wc" id="wc"></span><textarea class="script" name="script">${esc(e.script)}</textarea></label>
-    <div class="row"><label>Image prompts / shot list<textarea name="shots">${esc(e.shots)}</textarea></label>
-    <label>Notes<textarea name="notes">${esc(e.notes)}</textarea></label></div>
-    <label>Posted link<input name="posted_url" value="${esc(e.posted_url)}" placeholder="https://instagram.com/..."></label>`,
-    (v) => save("episodes", { ...v, season: +e.season, number: +e.number, id: e.id }), e.id && (() => del("episodes", e.id)));
-  const ta = $("textarea[name=script]", f), wc = $("#wc", f);
-  const upd = () => { const w = words(ta.value); wc.textContent = `${w} / ${WORD_TARGET} words`; wc.className = "wc " + (w > WORD_TARGET * 1.25 ? "over" : w ? "ok" : ""); };
-  ta.oninput = upd; upd();
+function style() {
+  const S = D.style;
+  const imgs = D.world.filter((w) => w.kind === "style");
+  $("#view").innerHTML = `<h2>Style guide</h2>
+    <div class="hero"><div><h3>The look</h3>${S.rules.slice(0, 2).map(([h, t]) => `<p><b>${esc(h)}.</b> ${esc(t)}</p>`).join("")}</div>
+    <img class="img" src="${esc(imgs[0]?.image || "")}" alt="Episode 1 storyboard in the final style"></div>
+    <div class="section"><h3>Palette</h3><div class="swatches">${S.palette.map((p) => `<div><i style="background:${/^#[0-9a-f]{6}$/i.test(p.hex) ? p.hex : "#ccc"}"></i><b>${esc(p.name)}</b><span>${esc(p.hex)}</span></div>`).join("")}</div><p class="muted small">${esc(S.palette_note)}</p></div>
+    <div class="section grid g2"><div><h3>Drawing rules</h3><dl class="rules">${S.rules.slice(2).map(([h, t]) => `<dt>${esc(h)}</dt><dd>${esc(t)}</dd>`).join("")}</dl></div>
+    <div><h3>Episode format</h3><dl class="rules">${S.format.map(([h, t]) => `<dt>${esc(h)}</dt><dd>${esc(t)}</dd>`).join("")}</dl></div></div>
+    <div class="section"><h3>Style passes</h3><div class="grid g3">${imgs.map(entry).join("")}</div></div>`;
 }
 
-function editSeason(s) {
-  openModal(`<h3>Season ${s.number}</h3>
-    <label>Title<input name="title" value="${esc(s.title)}"></label>
-    <div class="row"><label>Dragon<input name="dragon" value="${esc(s.dragon)}"></label><label>Where<input name="continent" value="${esc(s.continent)}"></label>
-    <label>Episodes<input type="number" name="episode_count" value="${s.episode_count || 12}" min="1" max="40"></label></div>
-    <label>Logline / arc<textarea name="logline">${esc(s.logline)}</textarea></label>`,
-    (v) => save("seasons", { ...v, episode_count: +v.episode_count, id: s.id }));
+function bind() {
+  document.querySelectorAll("[data-world]").forEach((el) => (el.onclick = () => { const w = D.world.find((x) => x.id === el.dataset.world);
+    show(`${status(w.status)}<h3>${esc(w.name)}</h3><p>${esc(w.summary || "")}</p>${w.details ? `<p class="muted" style="white-space:pre-wrap">${esc(w.details)}</p>` : ""}${w.image ? `<img class="img" src="${esc(w.image)}" alt="">` : ""}`); }));
+  document.querySelectorAll("[data-ep]").forEach((el) => (el.onclick = () => { const e = D.episodes.find((x) => x.id === el.dataset.ep);
+    show(`<p class="muted small">Season ${e.season} · Episode ${e.number} · ${esc(e.stage)}${e.beat ? " · " + esc(e.beat) : ""}</p><h3>${esc(e.title)}</h3><p class="muted">${esc(e.summary)}</p><p class="wc ${words(e.script) > 312 ? "over" : "ok"}">${words(e.script)} / 250 words</p><div class="script">${esc(e.script)}</div>${e.notes ? `<p class="muted small">${esc(e.notes)}</p>` : ""}`); }));
+  document.querySelectorAll("img.img").forEach((im) => (im.onclick = (ev) => { ev.stopPropagation(); lightbox(im.src); }));
 }
-
-function editWorld(w) {
-  openModal(`<h3>${w.id ? esc(w.name) : "New entry"}</h3>
-    <div class="row"><label>Name<input name="name" value="${esc(w.name)}" required></label>
-    <label>Kind<select name="kind">${opt(KINDS, w.kind)}</select></label>
-    <label>Status<select name="status">${opt(["locked", "open", "idea"], w.status || "open")}</select></label></div>
-    <label>Summary<input name="summary" value="${esc(w.summary)}"></label>
-    <label>Details<textarea name="details" style="min-height:200px">${esc(w.details)}</textarea></label>
-    <label>Image (path or URL)<input name="image" value="${esc(w.image)}" placeholder="assets/..."></label>
-    ${w.image ? `<img class="img" src="${esc(w.image)}">` : ""}`,
-    (v) => save("world", { ...v, id: w.id }), w.id && (() => del("world", w.id)));
-  document.querySelectorAll("#modal img.img").forEach((im) => im.onclick = () => lightbox(im.src));
+function show(html) {
+  const f = $("#modal-form"); f.innerHTML = html + `<div class="actions"><span></span><button class="btn primary" value="close">Close</button></div>`;
+  f.querySelectorAll("img.img").forEach((im) => (im.onclick = () => lightbox(im.src)));
+  $("#modal").showModal();
 }
-
-function editPhase(p) {
-  openModal(`<h3>${p.number}. ${esc(p.name)}</h3><p class="small">${esc(p.description)}</p>
-    <label>Status<select name="status">${opt(["todo", "current", "done"], p.status)}</select></label>
-    <label>Notes<textarea name="notes">${esc(p.notes)}</textarea></label>`,
-    async (v) => {
-      if (v.status === "current") for (const o of D.phases.filter((x) => x.status === "current" && x.id !== p.id)) await save("phases", { id: o.id, status: "todo" });
-      await save("phases", { ...v, id: p.id });
-    });
-}
-
-// ---------- bits ----------
-function lightbox(src) { const d = document.createElement("div"); d.className = "lightbox"; d.innerHTML = `<img src="${src}">`; d.onclick = () => d.remove(); document.body.append(d); }
-function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2600); }
-
-
-
+$("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") $("#modal").close(); });
+function lightbox(src) { const d = document.createElement("div"); d.className = "lightbox"; d.innerHTML = `<img src="${esc(src)}" alt="">`; d.onclick = () => d.remove(); document.body.append(d); }
 boot();
 }
 </script>
