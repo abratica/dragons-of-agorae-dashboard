@@ -1,0 +1,222 @@
+[
+ {
+  "kind": "character",
+  "name": "Charlie",
+  "summary": "Season 1 lead. The careful twin who gets out.",
+  "details": "Reads, notices things, counts his steps. Curly round hair, book and satchel. Packs only the night before. Second in his mother's order, until the woods reverse it.",
+  "image": "",
+  "status": "locked",
+  "sort": 1,
+  "id": "w01"
+ },
+ {
+  "kind": "character",
+  "name": "Luke",
+  "summary": "Charlie's twin, older by four minutes. Stays behind.",
+  "details": "Climbed the steeple at nine, swam the river in flood. Spiky hair, big rucksack. Bag packed a week early. Hollis talks to him alone the night before.",
+  "image": "",
+  "status": "locked",
+  "sort": 2,
+  "id": "w02"
+ },
+ {
+  "kind": "character",
+  "name": "Hollis",
+  "summary": "Mayor of Rockville. Warm, trusted, possibly lying.",
+  "details": "Mayor as long as anyone remembers. Knows every kid's name, first in the flood water. Curly grey hair and beard, the only townsperson with a face.",
+  "image": "",
+  "status": "open",
+  "sort": 3,
+  "id": "w03"
+ },
+ {
+  "kind": "character",
+  "name": "The twins' mother",
+  "summary": "Raised them alone. Says nothing about the walk.",
+  "details": "Kisses them both on the forehead the morning of the walk. Luke first.",
+  "image": "",
+  "status": "open",
+  "sort": 4,
+  "id": "w04"
+ },
+ {
+  "kind": "character",
+  "name": "Maren",
+  "summary": "Innkeeper in Ferrow. Charlie's first safe person outside.",
+  "details": "Sets down stew without being asked. Shows him the printed map. Name is a placeholder.",
+  "image": "",
+  "status": "idea",
+  "sort": 5,
+  "id": "w05"
+ },
+ {
+  "kind": "character",
+  "name": "The dog",
+  "summary": "Big, grey, shaggy, one ear that won't stand up.",
+  "details": "Leads Charlie to Ferrow. Unnamed; Charlie should name it, maybe in episode 6.",
+  "image": "",
+  "status": "open",
+  "sort": 6,
+  "id": "w06"
+ },
+ {
+  "kind": "dragon",
+  "name": "The mother",
+  "summary": "Oldest living thing. Tends the fire at the center.",
+  "details": "Stayed at the nest. Now old and weakening, and people harvesting from the fire wear her down faster. Not evil.",
+  "image": "",
+  "status": "locked",
+  "sort": 7,
+  "id": "w07"
+ },
+ {
+  "kind": "dragon",
+  "name": "The four children",
+  "summary": "Siblings who left home and could never fly back.",
+  "details": "Each holds a continent and is tied to a family there. Their peoples are the ones wearing their mother down, and they're too far away to know.",
+  "image": "",
+  "status": "locked",
+  "sort": 8,
+  "id": "w08"
+ },
+ {
+  "kind": "place",
+  "name": "Rockville",
+  "summary": "A town in a valley ringed by woods. Nobody can leave.",
+  "details": "Stone houses, dirt roads, a church with a crooked steeple, a Saturday market. Not on any map. A gold tree on red banner hangs in the square.",
+  "image": "",
+  "status": "locked",
+  "sort": 9,
+  "id": "w09"
+ },
+ {
+  "kind": "place",
+  "name": "Ferrow",
+  "summary": "The first town Charlie reaches. Name is a placeholder.",
+  "details": "Much bigger than Rockville. Carts, lanterns, people shouting prices.",
+  "image": "",
+  "status": "idea",
+  "sort": 10,
+  "id": "w10"
+ },
+ {
+  "kind": "place",
+  "name": "Agorae (the center)",
+  "summary": "The small volcanic continent on the equator. The nest.",
+  "details": "Where all five dragons were born and the fire burns. Should look like Hawaii, not Mordor: black rock, hot springs, thick green growth.",
+  "image": "",
+  "status": "locked",
+  "sort": 11,
+  "id": "w11"
+ },
+ {
+  "kind": "place",
+  "name": "The four continents",
+  "summary": "Four big lands in the corners with very different weather.",
+  "details": "Map draft: ice and tundra NW, rain and forest NE, desert and red rock SW, jungle and wetland SE. Placeholders. Empty seas between, too wide to fly.",
+  "image": "",
+  "status": "open",
+  "sort": 12,
+  "id": "w12"
+ },
+ {
+  "kind": "lore",
+  "name": "The drift",
+  "summary": "One landmass split into five over millions of years.",
+  "details": "Nobody's fault. A dragon picks its ground, the ground moves an inch a year, and one day the trip home is too far.",
+  "image": "",
+  "status": "locked",
+  "sort": 13,
+  "id": "w13"
+ },
+ {
+  "kind": "lore",
+  "name": "The harvest",
+  "summary": "A Spice-like resource that comes from the mother's fire.",
+  "details": "One source, it only exists because she tends the fire, and nobody can quit. What it does for people is still open.",
+  "image": "",
+  "status": "open",
+  "sort": 14,
+  "id": "w14"
+ },
+ {
+  "kind": "style",
+  "name": "Final style: storybook gone dark",
+  "summary": "Episode 1 storyboard in the locked style.",
+  "details": "Blank-faced twins, paper texture, warm palette. 'An illustrated children's book that's about to get dark.'",
+  "image": "assets/storyboard-ep1-final-style.jpg",
+  "status": "locked",
+  "sort": 15,
+  "id": "w15"
+ },
+ {
+  "kind": "style",
+  "name": "Earlier pass: dot-eye flat",
+  "summary": "Second try. Solved consistency, lacked texture.",
+  "details": "",
+  "image": "assets/storyboard-ep1-dot-eye-style.jpg",
+  "status": "idea",
+  "sort": 16,
+  "id": "w16"
+ },
+ {
+  "kind": "style",
+  "name": "Earlier pass: pixel art",
+  "summary": "First storyboard of episode 1. Rich, but twins didn't match.",
+  "details": "",
+  "image": "assets/storyboard-ep1-pixel-style.jpg",
+  "status": "idea",
+  "sort": 17,
+  "id": "w17"
+ },
+ {
+  "kind": "style",
+  "name": "Rejected: webcomic",
+  "summary": "Too close to existing webcomic looks, read as funny.",
+  "details": "",
+  "image": "assets/style-test-webcomic.jpg",
+  "status": "idea",
+  "sort": 18,
+  "id": "w18"
+ },
+ {
+  "kind": "map",
+  "name": "World map, current draft",
+  "summary": "Four continents in the corners, the small volcanic center on the equator. No names.",
+  "details": "Coastlines are generated placeholders.",
+  "image": "assets/world-map-current.jpg",
+  "status": "open",
+  "sort": 19,
+  "id": "w19"
+ },
+ {
+  "kind": "map",
+  "name": "Before the drift",
+  "summary": "The five pieces pushed back together.",
+  "details": "",
+  "image": "assets/before-the-drift.jpg",
+  "status": "open",
+  "sort": 20,
+  "id": "w20"
+ },
+ {
+  "kind": "map",
+  "name": "Map variants",
+  "summary": "Other generated coastline sets.",
+  "details": "",
+  "image": "assets/world-map-variants.jpg",
+  "status": "idea",
+  "sort": 21,
+  "id": "w21"
+ },
+ {
+  "kind": "map",
+  "name": "More map variants",
+  "summary": "More generated coastline sets.",
+  "details": "",
+  "image": "assets/world-map-variants-2.jpg",
+  "status": "idea",
+  "sort": 22,
+  "id": "w22"
+ }
+]

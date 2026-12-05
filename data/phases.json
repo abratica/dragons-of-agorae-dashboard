@@ -1,0 +1,58 @@
+[
+ {
+  "number": 1,
+  "name": "Core",
+  "description": "Premise, promise and tone: what the whole series is, the question it asks, and how it feels.",
+  "status": "done",
+  "notes": "Title, five-season shape, storybook-gone-dark tone.",
+  "id": "p1"
+ },
+ {
+  "number": 2,
+  "name": "People",
+  "description": "Main characters, wants, flaws and how each season's lead connects to a dragon.",
+  "status": "todo",
+  "notes": "Charlie, Luke, Hollis and the mother set for S1. Leads for S2-S4 not started.",
+  "id": "p2"
+ },
+ {
+  "number": 3,
+  "name": "World",
+  "description": "Map, dragons, history, the one big strange thing and what it does to everything else.",
+  "status": "current",
+  "notes": "Map drafted. Dragon origin and the failing fire in progress.",
+  "id": "p3"
+ },
+ {
+  "number": 4,
+  "name": "Season map",
+  "description": "Each season's arc as a but/therefore chain of about 12 beats.",
+  "status": "todo",
+  "notes": "",
+  "id": "p4"
+ },
+ {
+  "number": 5,
+  "name": "Episode loop",
+  "description": "Per episode: hook and turn first, then script to ~250 words, images, voice, edit.",
+  "status": "todo",
+  "notes": "S1 E1-E5 scripted as first drafts.",
+  "id": "p5"
+ },
+ {
+  "number": 6,
+  "name": "Season pass",
+  "description": "Revise the whole season as a unit with a prioritized bug list.",
+  "status": "todo",
+  "notes": "",
+  "id": "p6"
+ },
+ {
+  "number": 7,
+  "name": "Release",
+  "description": "Posting schedule, captions, cover frames, stitching seasons for YouTube.",
+  "status": "todo",
+  "notes": "",
+  "id": "p7"
+ }
+]

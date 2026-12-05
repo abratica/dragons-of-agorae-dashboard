@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dragons of Agorae</title>
+<meta name="description" content="Production board for The Dragons of Agorae, a serialized fantasy story.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a working studio board for a dark storybook serial: warm, plain, quick to use
+   IDEA   the production binder pinned beside an illustrator's desk: map on the wall, scripts in folders
+   PICTURE the world map of Agorae, large on the overview; storyboards on the world tab
+   COLOUR the show's locked palette: paper ground, ochre, rust, slate blue, forest green, a little gold
+   TYPE   Cormorant Garamond titles (storybook), Inter body
+   LAYOUT sticky tab bar, one column up to 1200px, boards scroll sideways on phones */
+:root{color-scheme:light dark;--paper:light-dark(#f6efdf,#1d1915);--paper2:light-dark(#efe4cc,#2a241e);--ink:light-dark(#3b332c,#efe6d6);--muted:light-dark(#7a6d5f,#b3a692);--ochre:light-dark(#b9862a,#d9a947);--rust:light-dark(#a8462b,#d0694b);--slate:light-dark(#4f6b80,#7e9db3);--forest:light-dark(#3f6b4a,#6fa07a);--gold:#d4a73a;--line:light-dark(#d9ccb0,#3d352c);--card:light-dark(#fbf7ee,#25201b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);
+background-image:radial-gradient(rgba(59,51,44,.035) 1px,transparent 1px);background-size:3px 3px;font-size:15px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;margin:.2em 0 .4em}
+h2{font-size:1.9rem}h3{font-size:1.35rem}
+.hidden{display:none!important}
+.muted{color:var(--muted)}.small{font-size:.85rem}
+.top{position:sticky;top:0;z-index:5;display:flex;gap:16px;align-items:center;padding:10px 20px;background:var(--paper);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.3rem}
+.crest{color:var(--rust)}
+nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+nav button{background:none;border:0;padding:8px 12px;border-radius:8px;cursor:pointer;color:var(--muted);font:inherit;font-weight:500}
+nav button.active{background:var(--ink);color:var(--paper)}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 80px}
+.btn{font:inherit;border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid var(--ink);background:var(--card);color:var(--ink)}
+.btn.primary{background:var(--rust);border-color:var(--rust);color:#fff}
+.btn.ghost{border-color:var(--line);background:transparent}
+.btn.small{padding:5px 10px;font-size:.85rem}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 0 rgba(59,51,44,.05)}
+.card.click{cursor:pointer}.card.click:hover{border-color:var(--ochre)}
+.card h4{margin:0 0 4px;font-size:1rem}
+.card p{margin:4px 0;white-space:pre-wrap}
+.stat{font-family:"Cormorant Garamond",serif;font-size:2.4rem;font-weight:700;line-height:1}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--paper2);color:var(--ink);text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
+.pill.locked{background:var(--forest);color:#fff}.pill.open{background:var(--ochre);color:#fff}.pill.idea{background:var(--slate);color:#fff}.pill.dropped{background:#bbb;color:#fff}
+.pill.next{background:var(--rust);color:#fff}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:12px;overflow-x:auto}
+.col{background:rgba(239,228,204,.5);border-radius:12px;padding:10px;min-height:120px}
+.col>h3{font-size:1.1rem;display:flex;justify-content:space-between}
+.col .card{margin-bottom:8px}
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.toolbar select,.toolbar input{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.ep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.ep{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);cursor:pointer;font-size:.85rem;min-height:70px}
+.ep:hover{border-color:var(--ochre)}.ep.empty{opacity:.55;border-style:dashed}
+.ep b{display:block;font-size:.75rem;color:var(--muted)}
+.stagebar{display:flex;gap:2px;margin-top:6px}.stagebar i{flex:1;height:5px;border-radius:2px;background:var(--line)}.stagebar i.on{background:var(--forest)}
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(160px,1fr));gap:10px;overflow-x:auto}
+.img{width:100%;border-radius:8px;border:1px solid var(--line);display:block;cursor:zoom-in}
+dialog{border:0;border-radius:14px;padding:0;max-width:760px;width:94vw;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(40,32,25,.45)}
+#modal-form{padding:20px;display:flex;flex-direction:column;gap:10px}
+#modal-form label{font-size:.8rem;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+#modal-form input,#modal-form textarea,#modal-form select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+#modal-form textarea{min-height:90px;resize:vertical}
+#modal-form textarea.script{min-height:260px;font-family:Georgia,serif;font-size:1rem;line-height:1.5}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.actions{display:flex;gap:8px;justify-content:space-between;margin-top:6px}
+.wc{font-size:.85rem;font-weight:600}.wc.over{color:var(--rust)}.wc.ok{color:var(--forest)}
+.structure{font-size:.8rem;background:var(--paper2);border-radius:8px;padding:8px 10px;color:var(--muted)}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;width:100%;max-width:380px;text-align:center}
+.login-card form{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.login-card input{font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line)}
+.phase{display:flex;gap:14px;align-items:flex-start}
+.phase .num{font-family:"Cormorant Garamond",serif;font-size:2rem;font-weight:700;color:var(--ochre);width:36px}
+.phase.current{border-color:var(--rust);box-shadow:0 0 0 2px rgba(168,70,43,.15)}
+.section{margin-top:28px}
+.lightbox{position:fixed;inset:0;background:rgba(20,16,12,.85);display:flex;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}
+.lightbox img{max-width:95vw;max-height:92vh;border-radius:8px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:99px;font-size:.85rem;z-index:60}
+@media(max-width:700px){.cols{grid-template-columns:repeat(4,80vw)}.pipe{grid-template-columns:repeat(6,70vw)}main{padding:16px 12px 60px}}
+
+.btn.danger{border-color:var(--rust);color:var(--rust)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;align-items:center}
+.hero h2{font-size:clamp(30px,4vw,46px);line-height:1.05;text-wrap:balance}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+.banner{background:var(--paper2);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+nav button,.btn{min-height:40px}
+#modal-form input,#modal-form textarea,#modal-form select{font-size:16px;background:var(--paper);color:var(--ink)}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="crest">◆</span> The Dragons of Agorae</div>
+  <nav id="tabs">
+    <button data-tab="overview" class="active">Overview</button>
+    <button data-tab="decisions">Decisions</button>
+    <button data-tab="seasons">Seasons</button>
+    <button data-tab="pipeline">Pipeline</button>
+    <button data-tab="world">World</button>
+    <button data-tab="workflow">Workflow</button>
+  </nav>
+</header>
+<main id="view"><p class="muted">Opening the binder…</p></main>
+<dialog id="modal"><form method="dialog" id="modal-form"></form></dialog>
+<script>
+{
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const words = (s) => (s || "").trim().split(/\s+/).filter(Boolean).length;
+const STAGES = ["outline", "script", "images", "voice", "edit", "posted"];
+const STATUSES = ["open", "locked", "idea", "dropped"];
+const STATUS_LABEL = { open: "Open question", locked: "Locked (canon)", idea: "Brainstorm", dropped: "Dropped" };
+const AREAS = ["story", "world", "dragons", "characters", "production"];
+const KINDS = ["character", "dragon", "place", "lore", "style", "map"];
+const WORD_TARGET = 250;
+const TABLES = { decisions: "sort", seasons: "number", episodes: "number", world: "sort", phases: "number" };
+let D = { decisions: [], seasons: [], episodes: [], world: [], phases: [] };
+let tab = (location.hash.slice(1) || "overview");
+let db = null, loaded = new Set(), renderQueued = false;
+
+function queueRender() { if (renderQueued) return; renderQueued = true; requestAnimationFrame(() => { renderQueued = false; if (!$("#modal").open) render(false); }); }
+
+async function boot() {
+  try {
+    const res = await Promise.all(Object.keys(TABLES).map((t) => fetch("data/" + t + ".json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(t); return r.json(); })));
+    Object.keys(TABLES).forEach((t, i) => { D[t] = res[i].sort((a, b) => ((a.season || 0) - (b.season || 0)) || ((a[TABLES[t]] ?? 0) - (b[TABLES[t]] ?? 0))); });
+    render(false);
+  } catch (err) { $("#view").innerHTML = '<div class="card"><h3>Couldn\'t load the story data</h3><p class="muted">Try refreshing the page.</p></div>'; }
+}
+async function save() {}
+async function del() { return false; }
+function render(top = true) { renderTab(); if (top) window.scrollTo(0, 0); }
+window.addEventListener("hashchange", () => { tab = location.hash.slice(1) || "overview"; render(); });
+// ---------- tabs ----------
+document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => { tab = b.dataset.tab; location.hash = tab; render(); }));
+function renderTab() {
+  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+  ({ overview, decisions, seasons, pipeline, world, workflow }[tab] || overview)();
+}
+
+const pill = (s, cls = s) => `<span class="pill ${cls}">${esc(s)}</span>`;
+const stagebar = (stage) => `<div class="stagebar">${STAGES.map((s, i) => `<i class="${i <= STAGES.indexOf(stage) ? "on" : ""}"></i>`).join("")}</div>`;
+const decCard = (d) => `<div class="card click" data-dec="${d.id}">${d.next_up ? pill("Next up", "next") : ""}${pill(d.area, "")}<h4>${esc(d.title)}</h4>${d.detail ? `<p class="muted small">${esc(d.detail).slice(0, 220)}${d.detail.length > 220 ? "…" : ""}</p>` : ""}</div>`;
+
+function bindCards(root = $("#view")) {
+  root.querySelectorAll("[data-dec]").forEach((el) => el.onclick = () => editDecision(D.decisions.find((x) => x.id === el.dataset.dec)));
+  root.querySelectorAll("[data-ep]").forEach((el) => el.onclick = () => {
+    const [s, n, id] = el.dataset.ep.split("|");
+    editEpisode(id ? D.episodes.find((x) => x.id == id) : { season: +s, number: +n, stage: "outline" });
+  });
+  root.querySelectorAll("[data-world]").forEach((el) => el.onclick = () => editWorld(D.world.find((x) => x.id === el.dataset.world)));
+  root.querySelectorAll("[data-season]").forEach((el) => el.onclick = () => editSeason(D.seasons.find((x) => x.id === el.dataset.season)));
+  root.querySelectorAll("[data-phase]").forEach((el) => el.onclick = () => editPhase(D.phases.find((x) => x.id === el.dataset.phase)));
+  root.querySelectorAll("img.img").forEach((im) => im.onclick = (e) => { e.stopPropagation(); lightbox(im.src); });
+}
+
+// ---------- views ----------
+function overview() {
+  const next = D.decisions.filter((d) => d.next_up && d.status === "open");
+  const open = D.decisions.filter((d) => d.status === "open");
+  const locked = D.decisions.filter((d) => d.status === "locked");
+  const posted = D.episodes.filter((e) => e.stage === "posted").length;
+  const scripted = D.episodes.filter((e) => STAGES.indexOf(e.stage) >= 1).length;
+  const phase = D.phases.find((p) => p.status === "current");
+  const inFlight = D.episodes.filter((e) => e.stage !== "posted" && STAGES.indexOf(e.stage) >= 1);
+  const s1 = D.seasons.find((s) => s.number === 1);
+  const s1done = D.episodes.filter((e) => e.season === 1 && STAGES.indexOf(e.stage) >= 1).length;
+  const headline = next[0] ? `Next call: ${esc(next[0].title)}` : `${open.length} open questions, ${locked.length} things locked`;
+  $("#view").innerHTML = `
+    <div class="hero">
+      <div><p class="muted">${s1 ? `Season 1, ${esc(s1.title)}: ${s1done} of ${s1.episode_count || 12} episodes scripted` : "Your production binder"}</p>
+      <h2>${headline}</h2>
+      <p class="muted">Locked is canon, open is waiting on you, brainstorm is ideas not yet ruled in or out.</p>
+      <a class="btn primary" style="text-decoration:none;display:inline-flex;align-items:center" href="#decisions">Open the decisions board</a></div>
+      <img class="img" src="assets/world-map-current.jpg" alt="Draft world map: four continents in the corners, a small volcanic one on the equator">
+    </div>
+    <div class="section"></div>
+    <div class="grid g4">
+      <div class="card"><div class="stat">${locked.length}</div><div class="muted">locked decisions</div></div>
+      <div class="card"><div class="stat">${open.length}</div><div class="muted">open questions</div></div>
+      <div class="card"><div class="stat">${scripted}<span class="muted" style="font-size:1.2rem"> / ${D.seasons.reduce((a, s) => a + (s.episode_count || 12), 0)}</span></div><div class="muted">episodes scripted</div></div>
+      <div class="card"><div class="stat">${posted}</div><div class="muted">episodes posted</div></div>
+    </div>
+    <div class="section grid g2">
+      <div>
+        <h3>Waiting on you</h3>
+        ${next.length ? next.map(decCard).join("") : `<p class="muted">Nothing flagged. </p>`}
+        ${phase ? `<h3 style="margin-top:20px">Current workflow phase</h3><div class="card click phase current" data-phase="${phase.id}"><div class="num">${phase.number}</div><div><h4>${esc(phase.name)}</h4><p class="muted small">${esc(phase.notes || "")}</p></div></div>` : ""}
+      </div>
+      <div>
+        <h3>In production</h3>
+        ${inFlight.length ? inFlight.slice(0, 8).map((e) => `<div class="card click" data-ep="${e.season}|${e.number}|${e.id}"><b class="muted small">S${e.season} · E${e.number}</b><h4>${esc(e.title || "Untitled")}</h4>${pill(e.stage, "")} <span class="small ${words(e.script) > WORD_TARGET * 1.25 ? "wc over" : "muted"}">${words(e.script)} words</span>${stagebar(e.stage)}</div>`).join("") : `<p class="muted">No episodes in progress.</p>`}
+      </div>
+    </div>
+`;
+  bindCards();
+}
+
+function decisions() {
+  const area = sessionStorage.getItem("area") || "";
+  const list = D.decisions.filter((d) => !area || d.area === area);
+  $("#view").innerHTML = `
+    <h2>Decisions</h2>
+    <div class="toolbar">
+      
+      <select id="area"><option value="">All areas</option>${AREAS.map((a) => `<option ${a === area ? "selected" : ""}>${a}</option>`).join("")}</select>
+      <span class="muted small">Locked is canon. Open is waiting on a call. Brainstorm is ideas not ruled in or out.</span>
+    </div>
+    <div class="cols">${["open", "locked", "idea", "dropped"].map((st) => {
+      const items = list.filter((d) => d.status === st).sort((a, b) => (b.next_up - a.next_up) || (a.sort - b.sort));
+      return `<div class="col"><h3>${STATUS_LABEL[st]} <span class="muted">${items.length}</span></h3>${items.map(decCard).join("")}</div>`;
+    }).join("")}</div>`;
+  
+  $("#area").onchange = (e) => { sessionStorage.setItem("area", e.target.value); decisions(); };
+  bindCards();
+}
+
+function seasons() {
+  $("#view").innerHTML = `<h2>Seasons</h2><p class="muted">Each tile is an episode. Click one to read it. The beat is its link in the but/therefore chain.</p>` +
+    D.seasons.map((s) => {
+      const eps = D.episodes.filter((e) => e.season === s.number);
+      const n = Math.max(s.episode_count || 12, ...eps.map((e) => e.number), 0);
+      return `<div class="section card">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+          <div><h3>Season ${s.number}: ${esc(s.title)}</h3>
+          <p class="small">${s.dragon ? `<b>Dragon:</b> ${esc(s.dragon)} · ` : ""}${s.continent ? `<b>Where:</b> ${esc(s.continent)}` : ""}</p>
+          <p class="muted">${esc(s.logline || "")}</p></div>
+          <button class="btn ghost small" data-season="${s.id}">Details</button>
+        </div>
+        <div class="ep-grid">${Array.from({ length: n }, (_, i) => {
+          const e = eps.find((x) => x.number === i + 1);
+          return e ? `<div class="ep" data-ep="${s.number}|${i + 1}|${e.id}"><b>E${i + 1}${e.beat ? " · " + esc(e.beat) : ""}</b>${esc(e.title || "Untitled")}${stagebar(e.stage)}</div>`
+                   : `<div class="ep empty"><b>E${i + 1}</b>Not written yet</div>`;
+        }).join("")}</div></div>`;
+    }).join("");
+  bindCards();
+}
+
+function pipeline() {
+  $("#view").innerHTML = `<h2>Episode pipeline</h2><p class="muted">Every episode moves left to right. Target is about ${WORD_TARGET} words, 60 to 90 seconds narrated.</p>
+    <div class="pipe">${STAGES.map((st) => {
+      const eps = D.episodes.filter((e) => e.stage === st);
+      return `<div class="col"><h3 style="text-transform:capitalize">${st} <span class="muted">${eps.length}</span></h3>${eps.map((e) => {
+        const w = words(e.script);
+        return `<div class="card click" data-ep="${e.season}|${e.number}|${e.id}"><b class="muted small">S${e.season} · E${e.number}</b><h4>${esc(e.title || "Untitled")}</h4>${w ? `<span class="small wc ${w > WORD_TARGET * 1.25 ? "over" : "ok"}">${w} words</span>` : ""}</div>`;
+      }).join("")}</div>`;
+    }).join("")}</div>`;
+  bindCards();
+}
+
+function world() {
+  const kind = sessionStorage.getItem("kind") || "";
+  const list = D.world.filter((w) => !kind || w.kind === kind);
+  $("#view").innerHTML = `<h2>World</h2>
+    <div class="toolbar">
+    <select id="kind"><option value="">Everything</option>${KINDS.map((k) => `<option ${k === kind ? "selected" : ""}>${k}</option>`).join("")}</select></div>
+    ${KINDS.filter((k) => !kind || k === kind).map((k) => {
+      const items = list.filter((w) => w.kind === k);
+      if (!items.length) return "";
+      return `<div class="section"><h3 style="text-transform:capitalize">${k}${k.endsWith("s") ? "" : "s"}</h3><div class="grid g3">${items.map((w) => `
+        <div class="card click" data-world="${w.id}">${w.image ? `<img class="img" src="${esc(w.image)}" alt="" style="margin-bottom:8px">` : ""}
+        ${w.status && w.status !== "locked" ? pill(w.status) : ""}<h4>${esc(w.name)}</h4><p class="muted small">${esc(w.summary || "")}</p></div>`).join("")}</div></div>`;
+    }).join("")}`;
+  
+  $("#kind").onchange = (e) => { sessionStorage.setItem("kind", e.target.value); world(); };
+  bindCards();
+}
+
+function workflow() {
+  $("#view").innerHTML = `<h2>Workflow</h2><p class="muted">The seven phases from your Story Workflow guide. The highlighted phase is where things stand now.</p>
+    <div class="grid">${D.phases.map((p) => `<div class="card click phase ${p.status === "current" ? "current" : ""}" data-phase="${p.id}">
+      <div class="num">${p.number}</div><div style="flex:1"><h4>${esc(p.name)} ${p.status === "done" ? pill("done", "locked") : p.status === "current" ? pill("current", "next") : ""}</h4>
+      <p class="small">${esc(p.description || "")}</p>${p.notes ? `<p class="muted small">${esc(p.notes)}</p>` : ""}</div></div>`).join("")}</div>`;
+  bindCards();
+}
+
+// ---------- editors ----------
+function openModal(html, onSubmit, onDelete) {
+  const f = $("#modal-form"), m = $("#modal");
+  f.innerHTML = html + `<div class="actions"><span class="muted small">Read-only. Changes go in through Claude.</span><button type="button" class="btn primary" id="m-cancel">Close</button></div>`;
+  f.querySelectorAll("input,textarea").forEach((x) => (x.readOnly = true));
+  f.querySelectorAll("select,input[type=checkbox]").forEach((x) => (x.disabled = true));
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(f).entries());
+    f.querySelectorAll("input[type=checkbox]").forEach((c) => (v[c.name] = c.checked));
+    try { await onSubmit(v); m.close(); render(); } catch {}
+  };
+  $("#m-cancel").onclick = () => m.close();
+  if (false) $("#m-del").onclick = async (ev) => { const b = ev.currentTarget; if (b.dataset.sure) { if (await onDelete()) { m.close(); render(); } } else { b.dataset.sure = 1; b.textContent = "Click again to delete"; b.classList.add("danger"); } };
+  m.showModal();
+  return f;
+}
+const opt = (arr, cur, labels = {}) => arr.map((a) => `<option value="${a}" ${a === cur ? "selected" : ""}>${labels[a] || a}</option>`).join("");
+
+function editDecision(d) {
+  openModal(`<h3>${d.id ? "Decision" : "New decision"}</h3>
+    <label>Question or decision<input name="title" value="${esc(d.title)}" required></label>
+    <div class="row"><label>Status<select name="status">${opt(STATUSES, d.status, STATUS_LABEL)}</select></label>
+    <label>Area<select name="area">${opt(AREAS, d.area)}</select></label></div>
+    <label>Details, options, what we chose and why<textarea name="detail" style="min-height:180px">${esc(d.detail)}</textarea></label>
+    <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="next_up" ${d.next_up ? "checked" : ""}> Next up (show on Overview)</label>`,
+    (v) => save("decisions", { ...v, id: d.id }), d.id && (() => del("decisions", d.id)));
+}
+
+function editEpisode(e) {
+  const f = openModal(`<h3>Season ${e.season} · Episode ${e.number}</h3>
+    <div class="row"><label>Title<input name="title" value="${esc(e.title)}"></label>
+    <label>Beat<select name="beat">${opt(["", "setup", "but", "therefore"], e.beat || "")}</select></label>
+    <label>Stage<select name="stage">${opt(STAGES, e.stage)}</select></label></div>
+    <label>One-line summary<input name="summary" value="${esc(e.summary)}"></label>
+    <div class="structure">Hook (0-3s) → Where we are (3-15s) → But (15-40s) → Therefore, a choice (40-60s) → Turn (last 3-5s) → Tag. Write the hook and the turn first.</div>
+    <label>Script <span class="wc" id="wc"></span><textarea class="script" name="script">${esc(e.script)}</textarea></label>
+    <div class="row"><label>Image prompts / shot list<textarea name="shots">${esc(e.shots)}</textarea></label>
+    <label>Notes<textarea name="notes">${esc(e.notes)}</textarea></label></div>
+    <label>Posted link<input name="posted_url" value="${esc(e.posted_url)}" placeholder="https://instagram.com/..."></label>`,
+    (v) => save("episodes", { ...v, season: +e.season, number: +e.number, id: e.id }), e.id && (() => del("episodes", e.id)));
+  const ta = $("textarea[name=script]", f), wc = $("#wc", f);
+  const upd = () => { const w = words(ta.value); wc.textContent = `${w} / ${WORD_TARGET} words`; wc.className = "wc " + (w > WORD_TARGET * 1.25 ? "over" : w ? "ok" : ""); };
+  ta.oninput = upd; upd();
+}
+
+function editSeason(s) {
+  openModal(`<h3>Season ${s.number}</h3>
+    <label>Title<input name="title" value="${esc(s.title)}"></label>
+    <div class="row"><label>Dragon<input name="dragon" value="${esc(s.dragon)}"></label><label>Where<input name="continent" value="${esc(s.continent)}"></label>
+    <label>Episodes<input type="number" name="episode_count" value="${s.episode_count || 12}" min="1" max="40"></label></div>
+    <label>Logline / arc<textarea name="logline">${esc(s.logline)}</textarea></label>`,
+    (v) => save("seasons", { ...v, episode_count: +v.episode_count, id: s.id }));
+}
+
+function editWorld(w) {
+  openModal(`<h3>${w.id ? esc(w.name) : "New entry"}</h3>
+    <div class="row"><label>Name<input name="name" value="${esc(w.name)}" required></label>
+    <label>Kind<select name="kind">${opt(KINDS, w.kind)}</select></label>
+    <label>Status<select name="status">${opt(["locked", "open", "idea"], w.status || "open")}</select></label></div>
+    <label>Summary<input name="summary" value="${esc(w.summary)}"></label>
+    <label>Details<textarea name="details" style="min-height:200px">${esc(w.details)}</textarea></label>
+    <label>Image (path or URL)<input name="image" value="${esc(w.image)}" placeholder="assets/..."></label>
+    ${w.image ? `<img class="img" src="${esc(w.image)}">` : ""}`,
+    (v) => save("world", { ...v, id: w.id }), w.id && (() => del("world", w.id)));
+  document.querySelectorAll("#modal img.img").forEach((im) => im.onclick = () => lightbox(im.src));
+}
+
+function editPhase(p) {
+  openModal(`<h3>${p.number}. ${esc(p.name)}</h3><p class="small">${esc(p.description)}</p>
+    <label>Status<select name="status">${opt(["todo", "current", "done"], p.status)}</select></label>
+    <label>Notes<textarea name="notes">${esc(p.notes)}</textarea></label>`,
+    async (v) => {
+      if (v.status === "current") for (const o of D.phases.filter((x) => x.status === "current" && x.id !== p.id)) await save("phases", { id: o.id, status: "todo" });
+      await save("phases", { ...v, id: p.id });
+    });
+}
+
+// ---------- bits ----------
+function lightbox(src) { const d = document.createElement("div"); d.className = "lightbox"; d.innerHTML = `<img src="${src}">`; d.onclick = () => d.remove(); document.body.append(d); }
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2600); }
+
+
+
+boot();
+}
+</script>
+</body>
+</html>

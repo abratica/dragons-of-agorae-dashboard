@@ -1,0 +1,47 @@
+[
+ {
+  "number": 1,
+  "title": "Rockville",
+  "dragon": "Charlie's family dragon (not yet named)",
+  "continent": "Charlie's continent (not yet chosen)",
+  "logline": "Twins Charlie and Luke turn seventeen in a town nobody can leave. On the walk, only Charlie gets out. He has to find his way back to his brother, and learns the world has no Rockville on its maps.",
+  "episode_count": 12,
+  "id": "s1"
+ },
+ {
+  "number": 2,
+  "title": "Not yet named",
+  "dragon": "Second of the four children",
+  "continent": "To decide",
+  "logline": "One season per dragon and its family. Lead character not chosen yet.",
+  "episode_count": 12,
+  "id": "s2"
+ },
+ {
+  "number": 3,
+  "title": "Not yet named",
+  "dragon": "Third of the four children",
+  "continent": "To decide",
+  "logline": "Lead character not chosen yet.",
+  "episode_count": 12,
+  "id": "s3"
+ },
+ {
+  "number": 4,
+  "title": "Not yet named",
+  "dragon": "Fourth of the four children",
+  "continent": "To decide",
+  "logline": "Lead character not chosen yet.",
+  "episode_count": 12,
+  "id": "s4"
+ },
+ {
+  "number": 5,
+  "title": "Not yet named",
+  "dragon": "All five, and the mother",
+  "continent": "The center (Agorae)",
+  "logline": "The four come back together because of their mother and the failing fire.",
+  "episode_count": 12,
+  "id": "s5"
+ }
+]

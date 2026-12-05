@@ -1,0 +1,326 @@
+[
+ {
+  "title": "Format: Instagram serial, 60-90 second episodes",
+  "detail": "Still images with an AI narrator voice. About 250 spoken words per episode. Every episode opens on an image that stands alone, never on 'previously'.",
+  "status": "locked",
+  "area": "production",
+  "next_up": false,
+  "sort": 1,
+  "id": "d01"
+ },
+ {
+  "title": "Five seasons, about 12 episodes each",
+  "detail": "Seasons 1-4 follow one dragon and the family tied to it. Season 5 brings them all together. Each finished season can be stitched into a YouTube video.",
+  "status": "locked",
+  "area": "story",
+  "next_up": false,
+  "sort": 2,
+  "id": "d02"
+ },
+ {
+  "title": "But / therefore structure",
+  "detail": "Across the season each episode is one link in the chain. Inside an episode: Hook (0-3s), Where we are, But, Therefore (a choice, not a reaction), Turn, Tag. Write the hook and the turn first. End a season on a 'but'.",
+  "status": "locked",
+  "area": "story",
+  "next_up": false,
+  "sort": 3,
+  "id": "d03"
+ },
+ {
+  "title": "Narrator voice",
+  "detail": "Past tense, third person, like someone recounting a legend.",
+  "status": "locked",
+  "area": "production",
+  "next_up": false,
+  "sort": 4,
+  "id": "d04"
+ },
+ {
+  "title": "Title: The Dragons of Agorae",
+  "detail": "All five dragons were born at the center, so all five are dragons of Agorae. Note: 'agorae' is also the Greek plural for marketplace; most viewers won't notice.",
+  "status": "locked",
+  "area": "story",
+  "next_up": false,
+  "sort": 5,
+  "id": "d05"
+ },
+ {
+  "title": "Season 1 lead is Charlie, a twin",
+  "detail": "Charlie (careful, reads, notices things) and Luke (older by four minutes, bold). They take the walk together; only Charlie gets out. Why Charlie and not Luke stays a mystery for a long time.",
+  "status": "locked",
+  "area": "characters",
+  "next_up": false,
+  "sort": 6,
+  "id": "d06"
+ },
+ {
+  "title": "Rockville: a sealed town",
+  "detail": "Nobody can leave. Walk into the woods in a straight line and you come back out in the square. Everyone knows everyone. You liked the idea that the curse is protection.",
+  "status": "locked",
+  "area": "story",
+  "next_up": false,
+  "sort": 7,
+  "id": "d07"
+ },
+ {
+  "title": "The seventeenth-birthday walk",
+  "detail": "On your 17th birthday you walk into the woods to see. You come back, and the town waits in the square with a cake.",
+  "status": "locked",
+  "area": "story",
+  "next_up": false,
+  "sort": 8,
+  "id": "d08"
+ },
+ {
+  "title": "Art style",
+  "detail": "Blank dot-eye storybook figures; hair is the only identifier (Luke spiky, Charlie curly). Paper-grain texture. Palette ochre, rust, slate blue, forest green, a little gold. Hollis is the only townsperson with a face. Break the palette when Charlie leaves.",
+  "status": "locked",
+  "area": "production",
+  "next_up": false,
+  "sort": 9,
+  "id": "d09"
+ },
+ {
+  "title": "Five continents from one landmass",
+  "detail": "Four large ones in the corners with very different weather, the smallest and hottest in the middle on the equator. They drifted apart naturally over millions of years; coasts fit like puzzle pieces.",
+  "status": "locked",
+  "area": "world",
+  "next_up": false,
+  "sort": 10,
+  "id": "d10"
+ },
+ {
+  "title": "Five dragons: a mother and four children",
+  "detail": "Immortal (ageless) but killable. The mother stayed at the fire in the center, the nest. The four left to find their own ground, and as the land drifted the flight home got too long, so each stayed. One clutch, ever.",
+  "status": "locked",
+  "area": "dragons",
+  "next_up": false,
+  "sort": 11,
+  "id": "d11"
+ },
+ {
+  "title": "The mother tends the fire at the center of the world",
+  "detail": "Her purpose is keeping the world's fire going. She isn't evil.",
+  "status": "locked",
+  "area": "dragons",
+  "next_up": false,
+  "sort": 12,
+  "id": "d12"
+ },
+ {
+  "title": "The bond with people runs in families",
+  "detail": "Not one chosen person. Charlie's line goes back to a dragon-hunter ancestor. Each family's history with its dragon can differ (hunted, worshipped, fed, stole from).",
+  "status": "locked",
+  "area": "dragons",
+  "next_up": false,
+  "sort": 13,
+  "id": "d13"
+ },
+ {
+  "title": "The fire is failing: she's old, and people speed it up",
+  "detail": "She's getting too old and weak, and people harvesting a resource from the fire (Spice-style) wear her down faster. The more they take, the weaker she gets.",
+  "status": "locked",
+  "area": "world",
+  "next_up": false,
+  "sort": 14,
+  "id": "d14"
+ },
+ {
+  "title": "What does the resource do for people?",
+  "detail": "Suggested: it's what lets ships cross the oceans, so the four kingdoms only know each other because of it, and if the fire dies every continent is alone again. Other options: warmth through the cold, longer life for kings, crops.",
+  "status": "open",
+  "area": "world",
+  "next_up": true,
+  "sort": 15,
+  "id": "d15"
+ },
+ {
+  "title": "What is Rockville's connection to the fire?",
+  "detail": "Options: the town that never took any; the keepers (descendants of her old helpers); the hiding place for Charlie's family; the ark (sealed so someone survives if the fire goes dark). Suggested: the ark, possibly stacked with the hiding place. Was it sealed to keep its people safe, or to keep them out of the way?",
+  "status": "open",
+  "area": "story",
+  "next_up": true,
+  "sort": 16,
+  "id": "d16"
+ },
+ {
+  "title": "Who is the bad guy?",
+  "detail": "He noticed she's weak and saw an opening instead of a warning. Options so far: the false king (someone on Charlie's family's throne), the king of Agorae, a hunter who caught one.",
+  "status": "open",
+  "area": "characters",
+  "next_up": true,
+  "sort": 17,
+  "id": "d17"
+ },
+ {
+  "title": "How do the four kingdoms each handle the harvest?",
+  "detail": "Sketch: one takes the most and says the fire is fine; one knows but won't stop unless others do; one can't survive without it; one barely takes and pays for the others.",
+  "status": "open",
+  "area": "world",
+  "next_up": false,
+  "sort": 18,
+  "id": "d18"
+ },
+ {
+  "title": "Does the mother want to be left alone, or to do something about people?",
+  "detail": "",
+  "status": "open",
+  "area": "dragons",
+  "next_up": false,
+  "sort": 19,
+  "id": "d19"
+ },
+ {
+  "title": "Is Hollis a villain?",
+  "detail": "Warm, first in the flood water, talks to Luke alone the night before. Could be revealed as the bad guy, or lying out of love.",
+  "status": "open",
+  "area": "characters",
+  "next_up": false,
+  "sort": 20,
+  "id": "d20"
+ },
+ {
+  "title": "Which climate goes in which corner, and where is Rockville's X on the map?",
+  "detail": "Current map draft: ice NW, rain forest NE, desert SW, jungle SE. All placeholders.",
+  "status": "open",
+  "area": "world",
+  "next_up": false,
+  "sort": 21,
+  "id": "d21"
+ },
+ {
+  "title": "How did the hunter's family go from hunting the dragon to being bound to it?",
+  "detail": "Options: a debt (he caught it and spared it), familiarity (generations of tracking it), a scar on both.",
+  "status": "open",
+  "area": "dragons",
+  "next_up": false,
+  "sort": 22,
+  "id": "d22"
+ },
+ {
+  "title": "Who owns AI-generated frames?",
+  "detail": "On the US Copyright Office's current position you wouldn't own frames straight from an image generator. Scripts and characters are clearly yours. See the Lecture 12 guide.",
+  "status": "open",
+  "area": "production",
+  "next_up": false,
+  "sort": 23,
+  "id": "d23"
+ },
+ {
+  "title": "The town forgets Charlie",
+  "detail": "When Luke comes back alone, the cake has one name and the mother sets one plate. Only Luke remembers.",
+  "status": "idea",
+  "area": "story",
+  "next_up": false,
+  "sort": 24,
+  "id": "d24"
+ },
+ {
+  "title": "The boar and the dog are the same animal",
+  "detail": "Both have one bent ear. Charlie's dragon takes any shape but keeps that flaw. Plant a bent-eared cat in the episode 1 market.",
+  "status": "idea",
+  "area": "dragons",
+  "next_up": false,
+  "sort": 25,
+  "id": "d25"
+ },
+ {
+  "title": "The walk is a test Hollis invented",
+  "detail": "Every 17-year-old goes in so he can see who the woods let through. The cake is relief.",
+  "status": "idea",
+  "area": "story",
+  "next_up": false,
+  "sort": 26,
+  "id": "d26"
+ },
+ {
+  "title": "Rockville slowly appears on the map",
+  "detail": "Each time someone unrolls a map, a faint mark in the woods is darker. A ticking clock that works in stills.",
+  "status": "idea",
+  "area": "story",
+  "next_up": false,
+  "sort": 27,
+  "id": "d27"
+ },
+ {
+  "title": "The narrator is Luke",
+  "detail": "Says 'I' once, in the last line of the season: 'I know, because I'm the one who cut the cake.'",
+  "status": "idea",
+  "area": "production",
+  "next_up": false,
+  "sort": 28,
+  "id": "d28"
+ },
+ {
+  "title": "Rider and tether",
+  "detail": "A bond is too much for one mind, so twins split it: rider and tether. Rockville is a vault built to hold the tether. Kept as a possible later answer to 'why Charlie, not Luke'.",
+  "status": "idea",
+  "area": "dragons",
+  "next_up": false,
+  "sort": 29,
+  "id": "d29"
+ },
+ {
+  "title": "Hollis has a twin, and he's the villain",
+  "detail": "Same curls and beard in silhouette. Rockville is where Hollis hid from his brother.",
+  "status": "idea",
+  "area": "story",
+  "next_up": false,
+  "sort": 30,
+  "id": "d30"
+ },
+ {
+  "title": "Episode 1 opening line",
+  "detail": "Open by saying this is the story of the only person who ever left, so the big promise lands in the first seconds (from the Sanderson Lecture 2 guide).",
+  "status": "idea",
+  "area": "story",
+  "next_up": false,
+  "sort": 31,
+  "id": "d31"
+ },
+ {
+  "title": "Make episodes 4-5 feel like the way back, not a side quest",
+  "detail": "Give Charlie a reason to believe Ferrow is how he gets back to Luke (Lecture 2 guide).",
+  "status": "idea",
+  "area": "story",
+  "next_up": false,
+  "sort": 32,
+  "id": "d32"
+ },
+ {
+  "title": "Plant the tree crest",
+  "detail": "The gold tree on red banner in Rockville's square is heraldry for a town on no map. Decide what it means.",
+  "status": "idea",
+  "area": "production",
+  "next_up": false,
+  "sort": 33,
+  "id": "d33"
+ },
+ {
+  "title": "Charlie is the true king",
+  "detail": "Set aside on Nov 24 to focus on the big picture.",
+  "status": "dropped",
+  "area": "characters",
+  "next_up": false,
+  "sort": 34,
+  "id": "d34"
+ },
+ {
+  "title": "A fifth 'bad' dragon",
+  "detail": "Replaced by the mother. The evil stays with a man.",
+  "status": "dropped",
+  "area": "dragons",
+  "next_up": false,
+  "sort": 35,
+  "id": "d35"
+ },
+ {
+  "title": "Each dragon is magically tied to its land",
+  "detail": "Replaced by distance: the ocean simply got too wide to fly.",
+  "status": "dropped",
+  "area": "world",
+  "next_up": false,
+  "sort": 36,
+  "id": "d36"
+ }
+]
