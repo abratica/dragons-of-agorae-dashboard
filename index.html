@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6efdf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1915" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Agorae">
 <title>The Dragons of Agorae</title>
 <meta name="description" content="Production board for The Dragons of Agorae, a serialized fantasy story.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,7 +16,7 @@
    PICTURE the world map of Agorae, large on the overview; storyboards on the world tab
    COLOUR the show's locked palette: paper ground, ochre, rust, slate blue, forest green, a little gold
    TYPE   Cormorant Garamond titles (storybook), Inter body
-   LAYOUT sticky tab bar, one column up to 1200px, boards scroll sideways on phones */
+   LAYOUT sticky tab bar, one column up to 1200px; on phones the tabs move to a bottom bar and drawings open in a swipe viewer */
 :root{color-scheme:light dark;--paper:light-dark(#f6efdf,#1d1915);--paper2:light-dark(#efe4cc,#2a241e);--ink:light-dark(#3b332c,#efe6d6);--muted:light-dark(#7a6d5f,#b3a692);--ochre:light-dark(#b9862a,#d9a947);--rust:light-dark(#a8462b,#d0694b);--slate:light-dark(#4f6b80,#7e9db3);--forest:light-dark(#3f6b4a,#6fa07a);--gold:#d4a73a;--line:light-dark(#d9ccb0,#3d352c);--card:light-dark(#fbf7ee,#25201b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -125,19 +129,55 @@ details summary{cursor:pointer}
 .meter{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}.meter i{min-width:0}
 .meter .approved,.key.approved{background:var(--forest)}.meter .drawn,.key.drawn{background:var(--ochre)}.meter .redo,.key.redo{background:var(--rust)}
 .key{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--line);margin:0 4px 0 10px;vertical-align:middle}
+
+/* PHONE: slim header, thumb-reach tab bar at the bottom, two-up cards, sheets instead of popups */
+nav button svg{display:none}nav button .short{display:none}
+.viewer{position:fixed;inset:0;z-index:50;background:rgba(20,16,12,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f6efdf;display:flex;flex-direction:column;touch-action:pan-y}
+.viewer .vimg{flex:1;display:flex;align-items:center;justify-content:center;padding:12px;min-height:0}
+.viewer .vimg img{max-width:100%;max-height:100%;border-radius:8px;object-fit:contain;transition:transform .2s}
+.viewer .vbar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+.viewer .vcap{padding:0 16px 12px;padding-bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;max-width:640px;margin:0 auto;width:100%}
+.viewer .vcap p{margin:0;font-size:.95rem;line-height:1.4}
+.viewer .vcode{font-family:"Cormorant Garamond",serif;font-size:1.6rem;color:var(--gold)}
+.viewer button.x,.viewer button.nav{background:rgba(255,255,255,.12);border:0;color:inherit;border-radius:99px;width:44px;height:44px;font-size:1.3rem;cursor:pointer}
+.viewer button.nav{position:absolute;top:50%;transform:translateY(-50%)}.viewer .prev{left:10px}.viewer .next{right:10px}
+.viewer .btn{text-align:center;text-decoration:none;background:var(--rust);border-color:var(--rust);color:#fff;padding:12px}
+@media(max-width:700px){
+  body{font-size:16px}
+  .top{padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));gap:0}
+  .brand{font-size:1.15rem}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:20;flex-basis:auto;display:grid;grid-template-columns:repeat(7,1fr);gap:0;overflow:visible;
+    background:var(--paper);border-top:1px solid var(--line);padding:4px 2px max(4px,env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(40,32,25,.08)}
+  nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:52px;font-size:.66rem;border-radius:10px}
+  nav button svg{display:block;width:22px;height:22px}
+  nav button .long{display:none}nav button .short{display:inline}
+  nav button.active{background:none;color:var(--rust)}
+  nav button.active svg{transform:translateY(-1px)}
+  main{padding:14px 14px calc(90px + env(safe-area-inset-bottom))}
+  h2{font-size:1.7rem}
+  .gpic{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .gpic .card{padding:8px}.gpic .card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .gshot{gap:10px}.gshot .card{padding:8px}.gshot .btn{font-size:.78rem;padding:8px 6px}
+  .ep-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .epbar{grid-template-columns:76px 1fr}.epbar span{grid-column:2}
+  dialog{max-width:none;width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:88vh}
+  #modal-form{padding:18px 16px max(18px,env(safe-area-inset-bottom))}
+  .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+  .viewer button.nav{display:none}
+}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand"><span class="crest">◆</span> The Dragons of Agorae</div>
   <nav id="tabs">
-    <button data-tab="home" class="active">Home</button>
-    <button data-tab="characters">Characters</button>
-    <button data-tab="world">World</button>
-    <button data-tab="history">History</button>
-    <button data-tab="story">Story</button>
-    <button data-tab="drawings">Drawings to review</button>
-    <button data-tab="style">Style guide</button>
+    <button data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</button>
+    <button data-tab="characters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.8 0 5 2.2 5 5"/></svg><span class="long">Characters</span><span class="short">People</span></button>
+    <button data-tab="world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>World</button>
+    <button data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>History</button>
+    <button data-tab="story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 6v14"/></svg>Story</button>
+    <button data-tab="drawings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>Drawings<span class="long"> to review</span></button>
+    <button data-tab="style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.2 0 1.6-.9 1.2-1.8-.5-1.1.2-2.2 1.4-2.2H17a4 4 0 004-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>Style<span class="long"> guide</span></button>
   </nav>
 </header>
 <main id="view"><p class="muted">Opening the binder…</p></main>
@@ -265,7 +305,7 @@ function drawings() {
   const bar = (e) => { const l = all.filter((s) => s.episode === e), n = (st) => l.filter((s) => s.status === st).length;
     return `<div class="epbar"><b>Episode ${e}</b><div class="meter">${["approved", "drawn", "redo"].map((st) => `<i class="${st.replace(" ", "")}" style="flex:${n(st)}"></i>`).join("")}<i style="flex:${n("to draw")}"></i></div><span class="muted small">${n("approved")} of ${l.length} approved</span></div>`; };
   $("#view").innerHTML = `<h2>Drawings to review</h2>
-    <p class="muted">ChatGPT's drawings, matched to their shots. Open one in Notion and set its Status to <b>Approved</b>, or to <b>Redo</b> with a note in Feedback saying what to fix. The site catches up within half an hour.</p>
+    <p class="muted">ChatGPT's drawings, matched to their shots. Open one in Notion and set its Status to <b>Approved</b>, or to <b>Redo</b> with a note in Feedback saying what to fix. The site catches up within half an hour. Tap a drawing to see it full size and swipe through the rest.</p>
     <div class="pipe-sum dsum">${[["To review", review.length], ["Redo", redo.length], ["Approved", ok.length], ["Not drawn yet", todo.length], ["Unsorted", inbox.length]].map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join("")}</div>
     <div class="toolbar"><label class="small muted">Episode <select id="epf"><option value="all">All</option>${eps.map((e) => `<option value="${e}" ${String(e) === epFilter ? "selected" : ""}>Episode ${e}</option>`).join("")}</select></label></div>
     <div class="section"><h3>To review</h3>${review.length ? `<div class="grid gshot">${review.map((s) => shotCard(s)).join("")}</div>` : `<p class="muted">Nothing waiting. When ChatGPT draws a shot and it gets sorted out of the inbox, it shows up here.</p>`}</div>
@@ -295,7 +335,7 @@ function bind() {
     show(`${status(w.status)}<h3>${esc(w.name)}</h3><p>${esc(w.summary || "")}</p>${w.details ? `<p class="muted" style="white-space:pre-wrap">${esc(w.details)}</p>` : ""}${w.image ? `<img class="img" src="${esc(w.image)}" alt="">` : ""}`); }));
   document.querySelectorAll("[data-ep]").forEach((el) => (el.onclick = () => { const e = D.episodes.find((x) => x.id === el.dataset.ep);
     show(`<p class="muted small">Season ${e.season} · Episode ${e.number} · ${esc(e.stage)}${e.beat ? " · " + esc(e.beat) : ""}</p><h3>${esc(e.title)}</h3><p class="muted">${esc(e.summary)}</p><p class="wc ${words(e.script) > 312 ? "over" : "ok"}">${words(e.script)} / 250 words</p><div class="script">${esc(e.script)}</div>${e.notes ? `<p class="muted small">${esc(e.notes)}</p>` : ""}`); }));
-  document.querySelectorAll("img.img").forEach((im) => (im.onclick = (ev) => { ev.stopPropagation(); lightbox(im.src); }));
+  document.querySelectorAll("img.img").forEach((im) => (im.onclick = (ev) => { ev.stopPropagation(); openViewer(im); }));
 }
 function show(html) {
   const f = $("#modal-form"); f.innerHTML = html + `<div class="actions"><span></span><button class="btn primary" value="close">Close</button></div>`;
@@ -303,7 +343,35 @@ function show(html) {
   $("#modal").showModal();
 }
 $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") $("#modal").close(); });
-function lightbox(src) { const d = document.createElement("div"); d.className = "lightbox"; d.innerHTML = `<img src="${esc(src)}" alt="">`; d.onclick = () => d.remove(); document.body.append(d); }
+function lightbox(src) { viewer([{ src }], 0); }
+// A drawing opens full screen with its shot code, moment and Notion button; swipe or arrow keys move through the rest of its group.
+function openViewer(im) {
+  const card = im.closest(".shot"), grid = card && card.closest(".grid");
+  if (!grid) return lightbox(im.src);
+  const cards = [...grid.querySelectorAll(".shot")].filter((c) => c.querySelector("img.img"));
+  const items = cards.map((c) => { const a = c.querySelector("a.btn"); return { src: c.querySelector("img.img").src, code: c.querySelector(".code")?.textContent, text: c.querySelector(".shot-head + p")?.textContent, fix: c.querySelector(".fb")?.textContent, href: a?.href, label: a?.textContent }; });
+  viewer(items, cards.indexOf(card));
+}
+function viewer(items, i) {
+  const d = document.createElement("div"); d.className = "viewer"; d.setAttribute("role", "dialog");
+  const many = items.length > 1;
+  const draw = () => { const it = items[i];
+    d.innerHTML = `<div class="vbar"><span class="small">${many ? `${i + 1} of ${items.length}` : ""}</span><button class="x" aria-label="Close">✕</button></div>
+      <div class="vimg"><img src="${esc(it.src)}" alt="${esc(it.code || "")}"></div>
+      ${many ? `<button class="nav prev" aria-label="Previous">‹</button><button class="nav next" aria-label="Next">›</button>` : ""}
+      ${it.code || it.text ? `<div class="vcap">${it.code ? `<b class="vcode">${esc(it.code)}</b>` : ""}${it.text ? `<p>${esc(it.text)}</p>` : ""}${it.fix ? `<p class="small" style="color:var(--gold)">${esc(it.fix)}</p>` : ""}${it.href ? `<a class="btn" href="${esc(it.href)}" target="_blank" rel="noopener">${esc(it.label)}</a>` : ""}</div>` : ""}`;
+    d.querySelector(".x").onclick = close; d.querySelector(".vimg").onclick = (e) => { if (!many || e.target.tagName !== "IMG") close(); };
+    if (many) { d.querySelector(".prev").onclick = () => go(-1); d.querySelector(".next").onclick = () => go(1); } };
+  const go = (n) => { i = (i + n + items.length) % items.length; draw(); };
+  const key = (e) => { if (e.key === "Escape") close(); else if (many && e.key === "ArrowLeft") go(-1); else if (many && e.key === "ArrowRight") go(1); };
+  const close = () => { d.remove(); document.removeEventListener("keydown", key); document.body.style.overflow = ""; };
+  let x0 = null, y0 = 0;
+  d.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  d.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (many && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1); else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) close(); });
+  document.addEventListener("keydown", key); document.body.style.overflow = "hidden";
+  draw(); document.body.append(d);
+}
 boot();
 }
 </script>
