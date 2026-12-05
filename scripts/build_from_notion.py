@@ -203,6 +203,12 @@ def main():
               "who": prop(p, "Who's in it") or "", "moment": prop(p, "Moment") or "", "prompt": prop(p, "Prompt") or "",
               "status": low(prop(p, "Status")) or "to draw", "feedback": prop(p, "Feedback") or "",
               "pictures": prop(p, "Picture") or []} for p in rows("shots")]
+    for s in shots:  # drawings pulled from Google Drive are committed as assets/shots/<code>.jpg
+        local = f"assets/shots/{s['code']}.jpg"
+        if not s["pictures"] and os.path.exists(os.path.join(ROOT, local)):
+            s["pictures"] = [local]
+            if s["status"] == "to draw":
+                s["status"] = "drawn"
     inbox = [{"id": p["id"], "url": link(p), "code": prop(p, "Shot code") or "", "pictures": prop(p, "Picture") or [],
               "added": p["created_time"]} for p in rows("inbox") if not prop(p, "Sorted")]
 
