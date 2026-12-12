@@ -125,6 +125,14 @@
       "out": "art/review/dragon-southwest-v3.png",
       "edit": "art/review/dragon-southwest-v2.png",
       "prompt": "Edit this image. Add some red to the dragon, keeping him mostly obsidian black: 1) the glowing cracks between his scales and along his wing bones shift from pure gold to an ember red-orange, heating to bright gold only at the hottest points (chest, neck, wing joints); 2) his wing membranes get a deep ember-red tint, darker near the bones, glowing slightly where light passes through; 3) his underbelly plates get a deep dark-red tone. His back, head, horns, legs and tail stay obsidian black. Change nothing else: same head, eyes, horns, pose, wings shape, embers, mesas, dunes, sky, composition, line style and paper texture. No text."
+    },
+    {
+      "id": "dragon-southwest-v4",
+      "aspect": "1:1",
+      "size": "1K",
+      "out": "art/review/dragon-southwest-v4.png",
+      "edit": "art/review/dragon-southwest-v3.png",
+      "prompt": "Edit this image with exactly three changes. 1) RED: shift all the red-orange on the dragon to a truer, deeper red, less orange: the glowing cracks become deep ember red (keep the bright gold hot spot on his chest), the wing membranes a deep blood-red tint, the belly plates a deep dark red. He stays mostly obsidian black. 2) SKY: make the sky a hotter blazing desert sunset with heat haze: deep orange near the horizon fading up to dusky red-violet, with a low glowing sun behind the mesas. 3) HEAD: tilt his head up slightly so his chin is lifted and he looks down his snout proudly toward the horizon. Keep everything else identical, including the small notches in his wing edges, his horns, eyes, pose, wings, tail, embers, the mesas, dunes, composition, line style and paper texture. No text."
     }
   ]
 }
