@@ -26,6 +26,14 @@
       "out": "art/review/dragon-northeast-v3.png",
       "edit": "art/review/dragon-northeast-v2.png",
       "prompt": "Edit this image. Change ONLY the dragon's wings: make both wing membranes whole and intact, smooth and unbroken from bone to edge, with no tears, rips, holes, notches or ragged edges. Keep the wing shape, size, color, position and claws the same. Keep everything else exactly identical: the dragon's head, eyes, horns, spines, scales, scars, body, pose, claws, the rock, sea, sky, mist, stone wall, leaves, composition, colors, line style and paper texture. No text."
+    },
+    {
+      "id": "dragon-northeast-v4",
+      "aspect": "1:1",
+      "size": "1K",
+      "out": "art/review/dragon-northeast-v4.png",
+      "edit": "art/review/dragon-northeast-v3.png",
+      "prompt": "Edit this image. Change ONLY the background: turn it into a fuller autumn forest on the coast. Add real maple trees with full canopies in rust, orange and muted gold standing behind the dragon and continuing along the coastline into the mist, with some leaves drifting in the wind. Keep some of the stormy slate-blue sea and dark clouds visible between the trees, and keep the mist and the old dry-stone wall. Keep the stormy, darkening mood and muted colors. Keep the dragon completely unchanged (head, eyes, horns, spines, scales, scars, whole intact wings, pose, claws) and keep the dark rock he stands on unchanged, same composition, line style and paper texture. No text."
     }
   ]
 }
