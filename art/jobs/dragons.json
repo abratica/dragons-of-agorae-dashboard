@@ -18,6 +18,14 @@
       "size": "1K",
       "out": "art/review/dragon-northeast-v2.png",
       "prompt": "Character portrait of the NORTHEAST DRAGON, Charlie's dragon: an ancient, dangerous, badass predator. Not cute, not cartoonish, not a mascot, not humanlike in any way: no human posture, no human facial expressions, no eyebrows, no smile. Anatomy: fully reptilian dragon on four powerful legs, lean and wiry, a long lean serpentine neck, an angular wedge-shaped head with swept-back horns, sharp ridges and spines running down the neck and back, big leathery bat-like wings half-raised with one torn notch in a wing edge, long curved black claws gripping rock, long tail. Scales in dark autumn rust, copper and burnished gold, weathered, with old battle scars across the neck and flank. Attitude through the eyes only: narrow, slit-pupiled amber-gold eyes with a skeptical, unimpressed, dangerous stare aimed at the viewer; jaw closed. Pose: crouched on a jagged dark rocky outcrop on a cold coast, three-quarter view, whole head, neck and wings inside the frame. Setting: dusk on a misty New England-style coast, cold slate-blue sea and fog, a few dark autumn maples in deep rust and muted gold behind, an old dry-stone wall half lost in the mist. Moody and darkening, low light, muted series palette, not bright or cheerful."
+    },
+    {
+      "id": "dragon-northeast-v3",
+      "aspect": "1:1",
+      "size": "1K",
+      "out": "art/review/dragon-northeast-v3.png",
+      "edit": "art/review/dragon-northeast-v2.png",
+      "prompt": "Edit this image. Change ONLY the dragon's wings: make both wing membranes whole and intact, smooth and unbroken from bone to edge, with no tears, rips, holes, notches or ragged edges. Keep the wing shape, size, color, position and claws the same. Keep everything else exactly identical: the dragon's head, eyes, horns, spines, scales, scars, body, pose, claws, the rock, sea, sky, mist, stone wall, leaves, composition, colors, line style and paper texture. No text."
     }
   ]
 }

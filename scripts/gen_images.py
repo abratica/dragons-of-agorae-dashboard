@@ -2,7 +2,7 @@
 
 Job file (JSON): {"model": "...", "style": "text added to every prompt",
   "refs": ["shared reference images"], "shots": [{"id", "prompt", "refs": [], "aspect": "1:1",
-  "size": "1K", "out": "art/review/<id>.png"}]}
+  "size": "1K", "out": "art/review/<id>.png", "edit": "optional image to edit instead"}]}
 Usage: python scripts/gen_images.py art/jobs/characters.json [id,id,...]
 Needs GEMINI_API_KEY. Standard library only.
 """
@@ -50,8 +50,11 @@ def main():
     for shot in job["shots"]:
         if only and shot["id"] not in only:
             continue
-        prompt = shot["prompt"] + "\n\n" + job.get("style", "")
-        refs = job.get("refs", []) + shot.get("refs", [])
+        if shot.get("edit"):  # edit an existing image: only that image + the instruction
+            prompt, refs = shot["prompt"], [shot["edit"]] + shot.get("refs", [])
+        else:
+            prompt = shot["prompt"] + "\n\n" + job.get("style", "")
+            refs = job.get("refs", []) + shot.get("refs", [])
         img, usage = generate(model, key, prompt, refs, shot.get("aspect", "1:1"), shot.get("size", "1K"))
         out = shot.get("out", f"art/review/{shot['id']}.png")
         os.makedirs(os.path.dirname(out), exist_ok=True)
