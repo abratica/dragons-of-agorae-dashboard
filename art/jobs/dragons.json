@@ -1,0 +1,14 @@
+{
+  "model": "gemini-3.1-flash-image",
+  "refs": ["assets/storyboard-ep1-final-style.jpg"],
+  "style": "STYLE: match the attached reference image's art style exactly: hand-drawn storybook illustration about to turn dark, confident ink outlines with soft simple painted shapes, visible paper-grain texture, muted palette of ochre, rust, slate blue, forest green and a little gold. Ignore the reference's people and scene; use it for style only. No people. No text, letters, captions, signatures or watermarks anywhere.",
+  "shots": [
+    {
+      "id": "dragon-northeast",
+      "aspect": "1:1",
+      "size": "1K",
+      "out": "art/review/dragon-northeast.png",
+      "prompt": "Character portrait of the NORTHEAST DRAGON, Charlie's dragon. Personality: a blunt, sarcastic, stubborn, gruff old dragon with a Boston / New York attitude, fiercely loyal with a heart of gold underneath. Alert and tough, never lazy or sleepy. Body: heavy, thick-set and barrel-chested with a thick neck, powerful forearms and short sturdy horns, built like an old dockworker rather than a sleek heroic dragon. Scales in autumn rust, copper and burnished gold, slightly weathered, with a few old battle scars and one notch in a wing edge. Wings folded. Face: real, expressive dragon eyes (amber-gold), heavy brow ridge, a skeptical, unimpressed look: one brow ridge raised, eyes slightly narrowed, mouth closed in a flat, wry line, as if to say 'you gotta be kidding me'. Pose: sitting solidly on a mossy old dry-stone wall, three-quarter view, looking toward the viewer, framed from the chest up with his horns fully inside the frame. Setting behind him: a New England-style autumn forest of red, orange and gold maples, an old dry-stone wall running through the trees, and beyond it a cold grey rocky coast with mist rolling in off slate-blue water."
+    }
+  ]
+}
