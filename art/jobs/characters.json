@@ -1,0 +1,21 @@
+{
+  "model": "gemini-3.1-flash-image",
+  "refs": ["assets/storyboard-ep1-final-style.jpg", "art/refs/twins-trail.jpg", "art/refs/twins-wall.jpg"],
+  "style": "STYLE: match the attached reference images exactly: hand-drawn storybook illustration about to turn dark, ink outlines with soft simple painted shapes, visible paper-grain texture, muted palette of ochre, rust, slate blue, forest green and a little gold. Characters have blank round pale faces with only two small black dot eyes: no nose, no mouth, no eyebrows, no cheeks. Hair is the only thing that tells the twins apart. Keep the twins identical in face, height and build to the reference images. Rockville, if seen, is low stone cottages with mossy slate roofs inside a tall grey stone wall (not half-timbered). No dragons. No text, letters, captions, signatures or watermarks anywhere.",
+  "shots": [
+    {
+      "id": "char-charlie",
+      "aspect": "1:1",
+      "size": "1K",
+      "out": "art/review/char-charlie.png",
+      "prompt": "Character portrait of CHARLIE, a 17-year-old boy, the boy with curly round dark brown hair in the reference images. Framed from the waist up, facing the viewer at a slight three-quarter angle, centred, his head and hair fully inside the frame with a little space above. He wears a forest-green tunic with a brown belt, a leather satchel on a strap across his chest, and holds a small worn leather-bound book against his chest with both hands. Calm, careful, observant posture. Background: soft, simple and slightly blurred: the tall grey mossy stone wall of Rockville and an overcast slate-blue sky, no other people."
+    },
+    {
+      "id": "char-luke",
+      "aspect": "1:1",
+      "size": "1K",
+      "out": "art/review/char-luke.png",
+      "prompt": "Character portrait of LUKE, a 17-year-old boy, the boy with spiky dark brown hair sticking straight up in the reference images; he is Charlie's identical twin, same round blank face with two dot eyes. Framed from the waist up, facing the viewer at a slight three-quarter angle, centred, his spiky hair fully inside the frame with a little space above. He wears an ochre tunic with a brown belt and a big brown leather rucksack with a rolled blanket on top; both shoulder straps visible and one hand gripping a strap. Bold, restless, adventurous posture, chest out. Background: soft, simple and slightly blurred: the tall grey mossy stone wall of Rockville and an overcast slate-blue sky, no other people."
+    }
+  ]
+}

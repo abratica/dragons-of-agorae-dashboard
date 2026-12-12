@@ -1,0 +1,46 @@
+name: Generate images (Gemini)
+
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Job file, e.g. art/jobs/characters.json"
+        required: true
+        default: art/jobs/characters.json
+      only:
+        description: "Optional comma-separated shot ids to (re)generate; blank = all"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-images
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          JOB: ${{ inputs.job }}
+          ONLY: ${{ inputs.only }}
+        run: python scripts/gen_images.py "$JOB" "$ONLY"
+      - name: Commit outputs
+        env:
+          JOB: ${{ inputs.job }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          git config user.name "image-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add art/review
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Generated images ($JOB $ONLY)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
