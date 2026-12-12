@@ -137,6 +137,7 @@ details summary{cursor:pointer}
 .lesson{margin-bottom:0}.lesson .code{min-width:22px;font-family:Inter,sans-serif;font-size:1rem;font-weight:600;margin-top:2px}main a{color:var(--rust)}.lesson summary{display:flex;gap:12px;align-items:flex-start;list-style:none}.lesson summary::-webkit-details-marker{display:none}
 .lesson-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:12px}.lesson-body h4{margin:0 0 4px}
 .rlist{margin:0;padding-left:18px}.rlist li{margin:6px 0;line-height:1.45}
+.deep{margin-top:16px;padding-top:10px;border-top:1px dashed var(--line)}.deep h5{margin:12px 0 2px;font-size:.95rem;color:var(--rust)}
 .for-agorae{background:var(--paper2);border-left:3px solid var(--ochre);border-radius:6px;padding:10px 12px}
 /* PHONE: slim header, thumb-reach tab bar at the bottom, two-up cards, sheets instead of popups */
 nav button svg{display:none}.menu-btn{display:none;align-items:center;gap:8px;background:none;border:0;font:inherit;font-weight:500;color:var(--ink);padding:8px 10px;min-height:40px;border-radius:8px;cursor:pointer}.menu-btn svg{width:22px;height:22px}.top.open .menu-btn{background:var(--paper2)}nav button .short{display:none}
@@ -210,6 +211,8 @@ async function boot() {
     const res = await Promise.all(FILES.map((f) => fetch("data/" + f + ".json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })));
     // Hand-kept art layer (data/portraits.json). The Notion sync never writes it, so new pictures survive each sync.
     const P = await fetch("data/portraits.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+    // Hand-kept detailed lesson notes (data/resource-notes.json), keyed by Notion page id; the sync never writes it.
+    D.rnotes = await fetch("data/resource-notes.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).then((j) => j.notes || {}).catch(() => ({}));
     D.homeMap = P.home_map || "assets/world-map-current.jpg";
     res[FILES.indexOf("world")] = res[FILES.indexOf("world")].map((w) => (P.images && P.images[w.name] ? { ...w, image: P.images[w.name] } : w)).concat(P.add || []);
     FILES.forEach((f, i) => (D[f] = Array.isArray(res[i]) && !["shots", "inbox", "resources"].includes(f) ? res[i].sort(bySort) : res[i]));
@@ -355,7 +358,8 @@ function resources() {
   const list = (l) => l.length ? `<ul class="rlist">${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
   const lesson = (r) => `<details class="lesson"><summary><span class="chev">›</span><span><b>${r.lesson != null ? `Lesson ${esc(r.lesson)}: ` : ""}${esc(r.title)}</b>${r.status && r.status !== "done" ? " " + pill(r.status, "open") : ""}<br><span class="muted small">${esc(r.summary)}</span></span></summary>
       <div class="lesson-body"><div><h4>Key lessons</h4>${list(r.lessons)}</div>${r.agorae.length ? `<div class="for-agorae"><h4>For Agorae</h4>${list(r.agorae)}</div>` : ""}</div>
-      <p class="small">${r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">Watch or read</a> · ` : ""}<a href="${esc(r.url || RESOURCES_DB)}" target="_blank" rel="noopener">Full notes in Notion</a></p></details>`;
+      ${(D.rnotes[r.id] || []).length ? `<div class="deep"><h4>Detailed notes</h4>${D.rnotes[r.id].map((n) => `<h5>${esc(n.h)}</h5>${list(n.points)}`).join("")}</div>` : ""}
+      <p class="small">${r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">${r.link.includes("granola") ? "Transcript (Granola)" : "Watch or read"}</a> · ` : ""}<a href="${esc(r.url || RESOURCES_DB)}" target="_blank" rel="noopener">Full notes in Notion</a></p></details>`;
   $("#view").innerHTML = `<h2>Resources</h2>
     <p class="muted">Writing courses and craft references, with the takeaways and how each one applies to Agorae. Lives in the <a href="${RESOURCES_DB}" target="_blank" rel="noopener">Resources database in Notion</a>.</p>
     ${courses.length ? courses.map((c) => `<details class="card course section"><summary><span class="chev">›</span><span><h3>${esc(c.name)}</h3><span class="muted small">${[c.teacher, c.kind, `${c.items.length} ${c.items.length === 1 ? "lesson" : "lessons"}`].filter(Boolean).map(esc).join(" · ")}</span></span></summary>
