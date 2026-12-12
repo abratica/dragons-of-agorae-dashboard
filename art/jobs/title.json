@@ -1,0 +1,13 @@
+{
+  "model": "gemini-3.1-flash-image",
+  "refs": ["assets/storyboard-ep1-final-style.jpg", "art/final/dragon-northwest.png", "art/final/dragon-northeast.png", "art/final/dragon-southwest.png", "art/final/dragon-southeast.png"],
+  "shots": [
+    {
+      "id": "title-page",
+      "aspect": "9:16",
+      "size": "2K",
+      "out": "art/review/title-page.png",
+      "prompt": "A vertical storybook title page / book cover for a fantasy series. In the centre, a bold, hand-lettered storybook title that reads exactly: \"The Dragons of Agorae\" (spelled exactly T-h-e  D-r-a-g-o-n-s  o-f  A-g-o-r-a-e), in large elegant gold-and-ink lettering with a subtle aged look, on a worn parchment banner or simply over a soft glowing centre. That title is the ONLY text in the image: no other words, letters, numbers, signatures or captions anywhere.\n\nAround the title, the four dragons from the reference images, one per corner like the corners of a world map, each keeping its exact design, colours and face from its reference: TOP-LEFT the frost-white ice dragon with the crown of ice horns (reference 2) among glaciers; TOP-RIGHT the rust-copper-gold dragon (reference 3) among autumn maples; BOTTOM-LEFT the obsidian black dragon with glowing deep-red cracks and red wings (reference 4) on red mesas; BOTTOM-RIGHT the teal sea dragon with the fin frill (reference 5) rising from turquoise surf. Each dragon faces inward toward the title, wings partly spread, dramatic and powerful, their four landscapes blending into each other around the edges. A faint old map texture and a small glowing volcano at the very centre behind the title. Style: match reference 1: hand-drawn storybook illustration, ink outlines, soft painted shapes, visible paper-grain texture, muted palette with ochre, rust, slate blue, forest green and gold. Full-bleed, no border."
+    }
+  ]
+}
