@@ -1,0 +1,15 @@
+{
+ "_note": "Hand-kept art layer. The Notion sync never writes this file. 'images' swaps the picture on a Notion entry by name; 'add' puts extra cards on the site; 'home_map' is the map on the home screen and World tab.",
+ "home_map": "assets/world-map.jpg",
+ "images": {
+  "Charlie": "assets/char-charlie-v2.jpg",
+  "Luke": "assets/char-luke-v2.jpg"
+ },
+ "add": [
+  {"id": "p-ne", "kind": "dragon", "name": "Northeast dragon", "summary": "Charlie's dragon. Blunt, sarcastic, fiercely loyal. Never lazy.", "details": "Male. Holds the northeast: New England autumn forest and cold rocky coast, where the twins live. Rust, copper and gold; a lean horned predator. Boston/New York attitude.", "image": "assets/dragon-northeast.jpg", "status": "locked", "sort": 8.1},
+  {"id": "p-nw", "kind": "dragon", "name": "Northwest dragon", "summary": "The ice dragon. Elegant and cold.", "details": "Female. Holds the frozen northwest. Crystal crown of horns and frosted-glass wings.", "image": "assets/dragon-northwest.jpg", "status": "locked", "sort": 8.2},
+  {"id": "p-se", "kind": "dragon", "name": "Southeast dragon", "summary": "The sea dragon. She owns the water.", "details": "Female. Holds the southeast: Caribbean-style shattered isles. Teal with a pale aqua belly.", "image": "assets/dragon-southeast.jpg", "status": "locked", "sort": 8.3},
+  {"id": "p-sw", "kind": "dragon", "name": "Southwest dragon", "summary": "Very proud. The most like their mother.", "details": "Male. Holds the southwest desert. Obsidian black with deep ember-red cracks, blood-red wings with battle notches, and a gold glow in his chest.", "image": "assets/dragon-southwest.jpg", "status": "locked", "sort": 8.4},
+  {"id": "p-map", "kind": "map", "name": "World map", "summary": "Our map for now. Ice in the northwest, autumn forest and rocky coast in the northeast, desert in the southwest, shattered isles in the southeast.", "details": "Chosen by Andrew on Dec 12, 2026. Names and borders still to come.", "image": "assets/world-map.jpg", "status": "locked", "sort": 18.5}
+ ]
+}

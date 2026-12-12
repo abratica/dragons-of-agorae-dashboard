@@ -208,6 +208,10 @@ const bySort = (a, b) => ((a.season || 0) - (b.season || 0)) || ((a.sort ?? a.nu
 async function boot() {
   try {
     const res = await Promise.all(FILES.map((f) => fetch("data/" + f + ".json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })));
+    // Hand-kept art layer (data/portraits.json). The Notion sync never writes it, so new pictures survive each sync.
+    const P = await fetch("data/portraits.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+    D.homeMap = P.home_map || "assets/world-map-current.jpg";
+    res[FILES.indexOf("world")] = res[FILES.indexOf("world")].map((w) => (P.images && P.images[w.name] ? { ...w, image: P.images[w.name] } : w)).concat(P.add || []);
     FILES.forEach((f, i) => (D[f] = Array.isArray(res[i]) && !["shots", "inbox", "resources"].includes(f) ? res[i].sort(bySort) : res[i]));
     render();
   } catch (e) { $("#view").innerHTML = '<div class="card"><h3>Couldn\'t load the story data</h3><p class="muted">Try refreshing the page.</p></div>'; }
@@ -250,7 +254,7 @@ function home() {
       <div><p class="muted">${s1 ? `Season 1, ${esc(s1.title)}: ${scripted} of ${s1.episode_count} episodes scripted${phase ? ` · Workflow phase: ${esc(phase.name)}` : ""}` : ""}</p>
       <h2>${decide.length} calls to make, ${tasks.length} things to do</h2>
       <p class="muted">The top three calls are flagged next up.</p></div>
-      <img class="img" src="assets/world-map-current.jpg" alt="Draft world map">
+      <img class="img" src="${esc(D.homeMap)}" alt="World map of Agorae">
     </div>
     <div class="section grid g2">
       <div><h3>Decide</h3><ul class="todos">${decide.map((d) => row(d)).join("")}</ul></div>
@@ -275,7 +279,7 @@ function characters() {
 function world() {
   const k = (kind) => D.world.filter((w) => w.kind === kind);
   $("#view").innerHTML = `<h2>World</h2>
-    <img class="img" src="assets/world-map-current.jpg" alt="Draft world map">
+    <img class="img" src="${esc(D.homeMap)}" alt="World map of Agorae">
     <div class="section"><h3>Places</h3><div class="grid g3">${k("place").map(entry).join("")}</div></div>
     <div class="section"><h3>Kingdoms</h3><div class="grid g2">${k("kingdom").map(entry).join("")}</div></div>
     <div class="section"><h3>Maps</h3><div class="grid g2">${k("map").map(entry).join("")}</div></div>
