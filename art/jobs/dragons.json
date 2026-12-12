@@ -117,6 +117,14 @@
       "out": "art/review/dragon-southwest-v2.png",
       "edit": "art/review/dragon-southwest.png",
       "prompt": "Edit this image. Keep the dragon's proud rearing pose, body shape, spread wings and tail, and keep the red mesas, dunes, sky and composition the same. Change the dragon as follows: 1) COLOUR: his scales, wings and horns become glossy OBSIDIAN BLACK, like cooled lava rock, with bright glowing molten-gold and orange cracks running between the scales and along the wing bones, as if lava glows beneath. Wing membranes dark charcoal with faint glowing veins. No red scales. Keep the heat shimmer and add more drifting embers and sparks rising from his back and wings. 2) HEAD: give him a new, distinct regal face: a longer, narrower, aristocratic head with a proud high-held snout and a crown of many backswept horns arranged like a king's crown; molten-gold glowing eyes, narrowed, imperious and proud, looking down his snout toward the horizon; jaw closed. Keep the storybook ink-and-paint style, line weight and paper texture. No text."
+    },
+    {
+      "id": "dragon-southwest-v3",
+      "aspect": "1:1",
+      "size": "1K",
+      "out": "art/review/dragon-southwest-v3.png",
+      "edit": "art/review/dragon-southwest-v2.png",
+      "prompt": "Edit this image. Add some red to the dragon, keeping him mostly obsidian black: 1) the glowing cracks between his scales and along his wing bones shift from pure gold to an ember red-orange, heating to bright gold only at the hottest points (chest, neck, wing joints); 2) his wing membranes get a deep ember-red tint, darker near the bones, glowing slightly where light passes through; 3) his underbelly plates get a deep dark-red tone. His back, head, horns, legs and tail stay obsidian black. Change nothing else: same head, eyes, horns, pose, wings shape, embers, mesas, dunes, sky, composition, line style and paper texture. No text."
     }
   ]
 }
