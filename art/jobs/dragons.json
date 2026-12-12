@@ -101,6 +101,14 @@
       "out": "art/review/dragon-southeast-v4.png",
       "edit": "art/review/dragon-southeast-v3.png",
       "prompt": "Edit this image. Change ONLY the colour of the dragon's scales, wings and crest: make them slightly lighter, a lighter, brighter teal (a few shades lighter, not pale or washed out), keeping the pale aqua belly. Keep everything else exactly identical: her shape, face, eyes, horns, frill, pose, the rock, water, splashes, storm, mangroves, palms, sky, composition, line style and paper texture. No text."
+    },
+    {
+      "id": "dragon-southeast-v6",
+      "aspect": "1:1",
+      "size": "1K",
+      "out": "art/review/dragon-southeast-v6.png",
+      "edit": "art/review/dragon-southeast-v5.png",
+      "prompt": "Edit this image. Fix ONLY the big wing on the right side of the picture (the dragon's left wing). Right now its thick vertical front bone rising from her shoulder, with a claw at the top, looks like a leg reaching upward, which reads wrong. Redraw that wing so it clearly reads as a dragon wing: a slim wing arm that comes out of the shoulder and bends at a wrist joint near the top, with long thin finger bones fanning out and the leathery membrane stretched between them, a small thumb claw at the wrist only. Nothing leg-like, no foot shapes. Keep the wing the same size, position, colour and wet sheen. Keep everything else exactly identical: the dragon's head, body, legs, the other wing, colours, rock, water, storm, mangroves, palms, sky, composition, line style and paper texture. No text."
     }
   ]
 }
