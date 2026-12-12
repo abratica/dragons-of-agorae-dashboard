@@ -34,6 +34,14 @@
       "out": "art/review/dragon-northeast-v4.png",
       "edit": "art/review/dragon-northeast-v3.png",
       "prompt": "Edit this image. Change ONLY the background: turn it into a fuller autumn forest on the coast. Add real maple trees with full canopies in rust, orange and muted gold standing behind the dragon and continuing along the coastline into the mist, with some leaves drifting in the wind. Keep some of the stormy slate-blue sea and dark clouds visible between the trees, and keep the mist and the old dry-stone wall. Keep the stormy, darkening mood and muted colors. Keep the dragon completely unchanged (head, eyes, horns, spines, scales, scars, whole intact wings, pose, claws) and keep the dark rock he stands on unchanged, same composition, line style and paper texture. No text."
+    },
+    {
+      "id": "dragon-northeast-v5",
+      "aspect": "1:1",
+      "size": "1K",
+      "out": "art/review/dragon-northeast-v5.png",
+      "edit": "art/review/dragon-northeast-v4.png",
+      "prompt": "Edit this image. Change ONLY the weather and lighting: make it a crisp, clearer autumn day, a little brighter. Break up the storm clouds so patches of soft blue sky show, let warm late-afternoon sunlight fall across the scene, thin the mist to a light haze over the sea, and make the sea a calmer, lighter slate blue. Keep it moody and grounded, not sunny-cheerful; muted storybook palette. Keep the dragon completely unchanged (except for gentle warmer sunlight on him), keep his whole wings, the rock, the maple forest, leaves and stone wall, the same composition, line style and paper texture. No text."
     }
   ]
 }
