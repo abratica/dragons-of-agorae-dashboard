@@ -42,6 +42,36 @@
       "out": "art/review/dragon-northeast-v5.png",
       "edit": "art/review/dragon-northeast-v4.png",
       "prompt": "Edit this image. Change ONLY the weather and lighting: make it a crisp, clearer autumn day, a little brighter. Break up the storm clouds so patches of soft blue sky show, let warm late-afternoon sunlight fall across the scene, thin the mist to a light haze over the sea, and make the sea a calmer, lighter slate blue. Keep it moody and grounded, not sunny-cheerful; muted storybook palette. Keep the dragon completely unchanged (except for gentle warmer sunlight on him), keep his whole wings, the rock, the maple forest, leaves and stone wall, the same composition, line style and paper texture. No text."
+    },
+    {
+      "id": "dragon-northwest",
+      "aspect": "1:1",
+      "size": "1K",
+      "out": "art/review/dragon-northwest.png",
+      "refs": [
+        "art/review/dragon-northeast-v5.png"
+      ],
+      "prompt": "Use the LAST reference image (the rust-copper dragon on the rock) as the model for anatomy, art style, line weight, framing and brightness, but this is a DIFFERENT dragon with its own colours, build details and personality. A badass, dangerous predator, not cute, not cartoonish, not humanlike: four powerful legs, lean body, long lean neck, angular horned head, ridges and spines, big leathery wings that are whole and intact with no tears or holes, long curved claws gripping the ground. Attitude shows only through the eyes; jaw closed, no human expressions. Three-quarter view, whole head, neck and wings inside the frame, standing on rock in the foreground. Clear daylight, similar brightness to the reference, a little drama in the sky. The NORTHWEST DRAGON, the ice dragon (female). Cold, patient, calculating; she remembers everything. Slimmer and sharper than the reference, with crystalline frost-edged horns and spines. Scales frost-white and pale icy blue with hints of slate blue, rime frost along the wing bones, freezing mist curling from her nostrils and around her claws. Eyes pale glacier-blue, narrowed, cold and appraising. Setting: a great glacier tumbling into a deep fjord, dark slate-blue water, snowy peaks, ice floes, cold clear light."
+    },
+    {
+      "id": "dragon-southwest",
+      "aspect": "1:1",
+      "size": "1K",
+      "out": "art/review/dragon-southwest.png",
+      "refs": [
+        "art/review/dragon-northeast-v5.png"
+      ],
+      "prompt": "Use the LAST reference image (the rust-copper dragon on the rock) as the model for anatomy, art style, line weight, framing and brightness, but this is a DIFFERENT dragon with its own colours, build details and personality. A badass, dangerous predator, not cute, not cartoonish, not humanlike: four powerful legs, lean body, long lean neck, angular horned head, ridges and spines, big leathery wings that are whole and intact with no tears or holes, long curved claws gripping the ground. Attitude shows only through the eyes; jaw closed, no human expressions. Three-quarter view, whole head, neck and wings inside the frame, standing on rock in the foreground. Clear daylight, similar brightness to the reference, a little drama in the sky. The SOUTHWEST DRAGON, the desert dragon (male), the one most like the mother dragon. Proud, fiery and intense, and he longs to fly home. Broad-chested and regal, with a crown of swept-back horns and a heat shimmer rising off his back. Scales ember-red and burnished gold with darker rust, glowing faintly like coals in the cracks between scales. Eyes molten gold, intense and proud, gazing off toward the distant horizon as if toward home. Setting: red sandstone mesas and rolling ochre dunes under a hot, hazy sky, standing on a red rock ledge."
+    },
+    {
+      "id": "dragon-southeast",
+      "aspect": "1:1",
+      "size": "1K",
+      "out": "art/review/dragon-southeast.png",
+      "refs": [
+        "art/review/dragon-northeast-v5.png"
+      ],
+      "prompt": "Use the LAST reference image (the rust-copper dragon on the rock) as the model for anatomy, art style, line weight, framing and brightness, but this is a DIFFERENT dragon with its own colours, build details and personality. A badass, dangerous predator, not cute, not cartoonish, not humanlike: four powerful legs, lean body, long lean neck, angular horned head, ridges and spines, big leathery wings that are whole and intact with no tears or holes, long curved claws gripping the ground. Attitude shows only through the eyes; jaw closed, no human expressions. Three-quarter view, whole head, neck and wings inside the frame, standing on rock in the foreground. Clear daylight, similar brightness to the reference, a little drama in the sky. The SOUTHEAST DRAGON, the water dragon (female). Free-spirited and moody: warm one moment, a hurricane the next. More of a swimmer: sleek and sinuous, with fin-like frills along the edges of her wings, along her neck and tail, and smooth swept-back horns. Scales sea-green and turquoise with a pearly sheen, wet and glistening. Eyes bright aquamarine, playful but with a dangerous flash. Setting: Caribbean-style islands, turquoise shallows over white sand, palm trees and mangroves, standing on a dark wet rock at the water's edge, sunny sky with a dark storm building on the horizon."
     }
   ]
 }
