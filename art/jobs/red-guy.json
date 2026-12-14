@@ -1,6 +1,8 @@
 {
   "model": "gemini-3.1-flash-image",
-  "refs": ["art/refs/red-guy-original.png"],
+  "refs": [
+    "art/refs/red-guy-original.png"
+  ],
   "style": "Side project, not part of any other series. The reference image is an existing poster for the app: use it for the mascot's identity and the app concept only. Make your OWN fresh poster with a new composition, new pose and new background; do not copy the reference layout. Spell every word exactly as given and add no other text, fake logos or gibberish lettering.",
   "shots": [
     {
@@ -16,6 +18,20 @@
       "size": "1K",
       "out": "art/review/red-guy-b.png",
       "prompt": "A bold, funny mobile app ad poster for a habit-tracking app called \"Beat the Red Guy\". The mascot from the reference: a round, cocky, bright-red cartoon guy with a backwards black snapback cap, black sunglasses, a big trash-talking grin, white t-shirt, black joggers and red-and-white sneakers. Scene: an ordinary person in pajamas, half-asleep on a couch holding a phone, while the red guy bursts OUT of the phone screen right in their face, pointing and laughing at them, like a rival heckler. On the phone screen behind him, a habit list app with rows \"Floss\" (unchecked), \"Meditate\" (unchecked), \"10,000 steps\" (unchecked) and a small red banner \"RED GUY IS WINNING\". Speech bubble from the mascot reads exactly: \"I'm already 3 days ahead of you.\" Big graffiti-style title at the top reads exactly: \"BEAT THE RED GUY\". Bottom tagline reads exactly: \"The habit app that talks trash\". Cozy living room at night, dramatic phone glow. Style: polished cartoon illustration, thick outlines, red / black / white palette with warm lamp light, comic energy."
+    },
+    {
+      "id": "red-guy-a2",
+      "aspect": "4:5",
+      "size": "1K",
+      "out": "art/review/red-guy-a2.png",
+      "prompt": "A bold, high-energy mobile app ad poster for a habit-tracking app called \"Beat the Red Guy\". The mascot from the reference: a round, cocky, bright-red cartoon guy with a backwards black snapback cap, black sunglasses, a big trash-talking grin, white t-shirt, black joggers and red-and-white sneakers. Here he is NOT running: he is leaning back smugly against a giant smartphone, arms crossed, looking down at the viewer and taunting them. The smartphone screen shows a clean habit app UI: a header \"YOU vs. RED GUY\" with a race progress bar where the red guy icon is slightly ahead, and a habit checklist with three rows: \"Read 10 pages\" (unchecked), \"Drink water\" (checked, green), \"Workout\" (checked, green), each row with a fitting simple icon (book, water glass, dumbbell). Speech bubble from the mascot reads exactly: \"Skipping today? Cute.\" Big brush-stroke title at the top reads exactly: \"BEAT THE RED GUY\" (with \"RED GUY\" in red). Bottom tagline reads exactly: \"The habit app that talks trash\". Background: a dramatic sports-arena night scene with stadium lights and red/white speed streaks. Style: shift the art style a little from the reference while keeping the same mascot and brand colours: retro 90s comic-book print look with halftone dot shading, slightly off-register colour, bolder flat colour fills, cream paper tint, thick inky outlines. Same red / black / white brand palette."
+    },
+    {
+      "id": "red-guy-b2",
+      "aspect": "4:5",
+      "size": "1K",
+      "out": "art/review/red-guy-b2.png",
+      "prompt": "A bold, funny mobile app ad poster for a habit-tracking app called \"Beat the Red Guy\". The mascot from the reference: a round, cocky, bright-red cartoon guy with a backwards black snapback cap, black sunglasses, a big trash-talking grin, white t-shirt, black joggers and red-and-white sneakers. Scene: an ordinary person in pajamas, half-asleep on a couch holding a phone, while the red guy is half out of the glowing phone screen, his legs still inside the phone, leaning right into their face, pointing and laughing at them, like a rival heckler. On the phone screen behind him, a habit list app with rows \"Floss\" (unchecked), \"Meditate\" (unchecked), \"10,000 steps\" (unchecked) \u2014 exactly these three different rows, no repeats and a small red banner \"RED GUY IS WINNING\". Speech bubble from the mascot reads exactly: \"I'm already 3 days ahead of you.\" Big graffiti-style title at the top reads exactly: \"BEAT THE RED GUY\". Bottom tagline reads exactly: \"The habit app that talks trash\". Cozy living room at night, dramatic phone glow. Style: shift the art style a little from the reference while keeping the same mascot and brand colours: clean flat vector sticker-art look, smooth shapes, soft cel shading, slightly rounder chunkier proportions, crisp white sticker outline around the mascot. Same red / black / white brand palette."
     }
   ]
 }
